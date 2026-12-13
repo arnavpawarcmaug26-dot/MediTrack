@@ -1,11 +1,100 @@
 
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
-    <title>MediTrack</title>
+    <title>MediTrack - Medicine Inventory</title>
 </head>
+
 <body>
-    <h1 th:text="${message}">Hello World</h1>
-    <p>Our MediTrack application is running!</p>
+
+    <h1>Medicine Inventory</h1>
+
+    <p>Manage and monitor your medicines.</p>
+
+    <p th:if="${successMessage}"
+       th:text="${successMessage}">
+    </p>
+
+    <p th:if="${errorMessage}"
+       th:text="${errorMessage}">
+    </p>
+
+    <a th:href="@{/medicines/add}">
+        <button type="button">Add Medicine</button>
+    </a>
+
+    <br><br>
+
+    <table border="1" cellpadding="10">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Medicine Name</th>
+                <th>Manufacturer</th>
+                <th>Category</th>
+                <th>Expiry Date</th>
+                <th>Stock</th>
+                <th>Stock Threshold</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr th:each="medicine : ${medicines}">
+
+                <td th:text="${medicine.id}"></td>
+
+                <td th:text="${medicine.medicineName}"></td>
+
+                <td th:text="${medicine.manufacturer}"></td>
+
+                <td th:text="${medicine.category}"></td>
+
+                <td th:text="${medicine.expiryDate}"></td>
+
+                <td th:text="${medicine.stock}"></td>
+
+                <td th:text="${medicine.stockThreshold}"></td>
+
+                <td>
+
+                    <a th:href="@{/medicines/{id}(id=${medicine.id})}">
+                        View
+                    </a>
+
+                    |
+
+                    <a th:href="@{/medicines/{id}/edit(id=${medicine.id})}">
+                        Edit
+                    </a>
+
+                    |
+
+                    <form th:action="@{/medicines/{id}/delete(id=${medicine.id})}"
+                          method="post"
+                          style="display:inline;">
+
+                        <button type="submit"
+                                onclick="return confirm('Are you sure you want to delete this medicine?')">
+                            Delete
+                        </button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(medicines)}">
+                <td colspan="8">No medicines found.</td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
 </body>
 </html>

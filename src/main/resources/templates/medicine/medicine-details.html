@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Medicine Details</title>
+</head>
+
+<body>
+
+    <h1>Medicine Details</h1>
+
+    <p>
+        <strong>ID:</strong>
+        <span th:text="${medicine.id}"></span>
+    </p>
+
+    <p>
+        <strong>Name:</strong>
+        <span th:text="${medicine.medicineName}"></span>
+    </p>
+
+    <p>
+        <strong>Manufacturer:</strong>
+        <span th:text="${medicine.manufacturer}"></span>
+    </p>
+
+    <p>
+        <strong>Category:</strong>
+        <span th:text="${medicine.category}"></span>
+    </p>
+
+    <p>
+        <strong>Expiry Date:</strong>
+        <span th:text="${medicine.expiryDate}"></span>
+    </p>
+
+    <p>
+        <strong>Stock:</strong>
+        <span th:text="${medicine.stock}"></span>
+    </p>
+
+    <p>
+        <strong>Stock Threshold:</strong>
+        <span th:text="${medicine.stockThreshold}"></span>
+    </p>
+
+    <a th:href="@{/medicines}">Back to Inventory</a>
+
+    |
+
+    <a th:href="@{/medicines/{id}/edit(id=${medicine.id})}">
+        Edit Medicine
+    </a>
+
+</body>
+</html>

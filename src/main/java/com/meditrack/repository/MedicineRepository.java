@@ -9,7 +9,7 @@ import org.springframework.data.repository.query.Param;
 import com.meditrack.entities.Medicine;
 
 public interface MedicineRepository
-        extends JpaRepository<Medicine, Long> {
+extends JpaRepository<Medicine, Long>  {
 
     // 1. Total medicines
     // Using inherited count() method
@@ -43,5 +43,6 @@ public interface MedicineRepository
     long countMedicinesNearingExpiry(
             @Param("today") LocalDate today,
             @Param("endDate") LocalDate endDate);
+    
 
 }

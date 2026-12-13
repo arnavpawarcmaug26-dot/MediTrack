@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title th:text="${pageTitle}">Medicine Form</title>
+</head>
+
+<body>
+
+    <h1 th:text="${pageTitle}">Medicine Form</h1>
+
+    <form th:action="@{/medicines/save}"
+          th:object="${medicine}"
+          method="post">
+
+        <input type="hidden" th:field="*{id}">
+
+        <p>
+            <label>Medicine Name:</label>
+            <input type="text" th:field="*{medicineName}" required>
+        </p>
+
+        <p>
+            <label>Manufacturer:</label>
+            <input type="text" th:field="*{manufacturer}" required>
+        </p>
+
+        <p>
+            <label>Category:</label>
+            <select th:field="*{category}" required>
+                <option value="">Select Category</option>
+                <option th:each="category : ${categories}"
+                        th:value="${category}"
+                        th:text="${category}">
+                </option>
+            </select>
+        </p>
+
+        <p>
+            <label>Expiry Date:</label>
+            <input type="date" th:field="*{expiryDate}" required>
+        </p>
+
+        <p>
+            <label>Stock:</label>
+            <input type="number" th:field="*{stock}" min="0" required>
+        </p>
+
+        <p>
+            <label>Stock Threshold:</label>
+            <input type="number" th:field="*{stockThreshold}" min="0" required>
+        </p>
+
+        <button type="submit">Save Medicine</button>
+
+        <a th:href="@{/medicines}">Cancel</a>
+
+    </form>
+
+</body>
+</html>
