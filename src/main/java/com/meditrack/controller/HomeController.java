@@ -13,10 +13,10 @@ public class HomeController {
 //        return "redirect:/login";
 //    }
 	
-    @GetMapping("/hello")
+    @GetMapping("/")
     public String hello(Model model) {
         model.addAttribute("message", "Hello World! Welcome to MediTrack.");
-        return "hello";
+        return "medicine/medlist";
     }
     
 
