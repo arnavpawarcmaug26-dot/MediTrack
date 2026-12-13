@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>MediTrack - Staff Dashboard</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; margin: 0; padding: 24px; background: #f5f7fa; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .card { background: #fff; padding: 18px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+        .label { color: #555; font-size: 14px; }
+        .value { font-size: 28px; font-weight: bold; margin-top: 8px; color: #0f5c5c; }
+        .nav a { margin-right: 14px; text-decoration: none; color: #0f5c5c; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div>
+                <h2>MediTrack — Staff Dashboard</h2>
+                <div class="nav">
+                    <a th:href="@{/staff/dashboard}">Dashboard</a>
+                    <a th:href="@{/}">Medicines</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid" th:if="${dashboard != null}">
+            <div class="card">
+                <div class="label">Total Medicines</div>
+                <div class="value" th:text="${dashboard.totalMedicines}">0</div>
+            </div>
+            <div class="card">
+                <div class="label">Total Categories</div>
+                <div class="value" th:text="${dashboard.totalCategories}">0</div>
+            </div>
+            <div class="card">
+                <div class="label">Total Available Stock</div>
+                <div class="value" th:text="${dashboard.totalAvailableStock}">0</div>
+            </div>
+            <div class="card">
+                <div class="label">Low Stock Medicines</div>
+                <div class="value" th:text="${dashboard.lowStockMedicines}">0</div>
+            </div>
+            <div class="card">
+                <div class="label">Expired Medicines</div>
+                <div class="value" th:text="${dashboard.expiredMedicines}">0</div>
+            </div>
+            <div class="card">
+                <div class="label">Medicines Nearing Expiry</div>
+                <div class="value" th:text="${dashboard.medicinesNearingExpiry}">0</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
