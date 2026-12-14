@@ -1,9 +1,13 @@
 package com.meditrack.entities;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -36,5 +40,9 @@ public class User extends BaseEntity {
 	@Enumerated(EnumType.STRING)
 	@Column(name="role", nullable= false)
 	private UserRole role;
+	
+	@OneToMany(mappedBy="user")
+	@ToString.Exclude
+	private List<StockTransaction> stockTransactions = new ArrayList<>();
 
 }
