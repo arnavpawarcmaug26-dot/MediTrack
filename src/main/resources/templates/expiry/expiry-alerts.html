@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>MediTrack - Expiry Alerts</title>
+    <link rel="stylesheet" th:href="@{/css/expiry-alerts.css}">
+</head>
+<body>
+<div class="container">
+    <h1>Medicine Expiry Alerts</h1>
+    <p>Monitor expired and near-expiry medicines.</p>
+
+    <div class="summary">
+        <div class="card expired-card">
+            <h3>Expired Medicines</h3>
+            <h2 th:text="${expiredCount}">0</h2>
+        </div>
+        <div class="card soon-card">
+            <h3>Expiring Soon</h3>
+            <h2 th:text="${expiringSoonCount}">0</h2>
+        </div>
+    </div>
+
+    <nav class="filters">
+        <a th:href="@{/expiry-alerts}">All Alerts</a>
+        <a th:href="@{/expiry-alerts/expired}">Expired</a>
+        <a th:href="@{/expiry-alerts/soon}">Expiring Soon</a>
+    </nav>
+
+    <h2 th:text="${pageTitle}">All Expiry Alerts</h2>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Medicine Name</th>
+            <th>Manufacturer</th>
+            <th>Expiry Date</th>
+            <th>Stock</th>
+            <th>Days Remaining</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${expiryAlerts}">
+            <td th:text="${item.id}"></td>
+            <td th:text="${item.medicineName}"></td>
+            <td th:text="${item.manufacturer}"></td>
+            <td th:text="${#temporals.format(item.expiryDate, 'dd-MM-yyyy')}"></td>
+            <td th:text="${item.stock}"></td>
+            <td th:text="${item.daysRemaining}"></td>
+            <td>
+                <span th:if="${item.status == 'EXPIRED'}"
+                      class="status expired">Expired</span>
+                <span th:if="${item.status == 'EXPIRING_SOON'}"
+                      class="status soon">Expiring Soon</span>
+            </td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(expiryAlerts)}">
+            <td colspan="7" class="empty">No expiry alerts found.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
