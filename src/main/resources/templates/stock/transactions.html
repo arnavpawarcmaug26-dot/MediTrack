@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>MediTrack - Stock Transactions</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/stock-transaction.css}">
+
+</head>
+
+<body>
+
+<div class="page-container">
+
+    <!-- Header -->
+
+    <header class="topbar">
+
+        <a th:href="@{/admin/dashboard}" class="brand">
+
+            <span class="brand-icon">✚</span>
+            <span>MediTrack</span>
+
+        </a>
+
+        <div class="header-right">
+
+            <span class="topbar-label">
+                Stock Management
+            </span>
+
+            <form th:action="@{/logout}" method="post">
+
+                <button type="submit" class="logout-btn">
+                    Logout
+                </button>
+
+            </form>
+
+        </div>
+
+    </header>
+
+    <!-- Navigation -->
+
+    <nav class="navigation">
+
+        <a th:href="@{/admin/dashboard}" class="nav-link">
+            Dashboard
+        </a>
+
+        <a th:href="@{/medicines}" class="nav-link">
+            Medicines
+        </a>
+
+        <a th:href="@{/expiry-alerts}" class="nav-link">
+            Expiry Alerts
+        </a>
+
+        <a th:href="@{/stock/add}" class="nav-link">
+            Dispense / Restock
+        </a>
+
+        <a th:href="@{/stock/transactions}"
+           class="nav-link active">
+            Transactions
+        </a>
+
+    </nav>
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <!-- Page Heading -->
+
+        <section class="page-heading">
+
+            <div>
+
+                <p class="eyebrow">
+                    STOCK MANAGEMENT
+                </p>
+
+                <h1>Stock Transactions</h1>
+
+                <p class="subtitle">
+                    Monitor medicine dispensing and restocking.
+                </p>
+
+            </div>
+
+            <a th:href="@{/stock/add}"
+               class="btn btn-primary">
+
+                + New Transaction
+
+            </a>
+
+        </section>
+
+        <!-- Success Message -->
+
+        <div class="alert alert-success"
+             th:if="${success != null}"
+             th:text="${success}">
+
+        </div>
+
+        <!-- Error Message -->
+
+        <div class="alert alert-error"
+             th:if="${error != null}"
+             th:text="${error}">
+
+        </div>
+
+        <!-- Summary Cards -->
+
+        <section class="summary-grid">
+
+            <!-- Total Transactions -->
+
+            <div class="summary-card">
+
+                <p class="card-label">
+                    Total Transactions
+                </p>
+
+                <h2 class="card-value blue-text"
+                    th:text="${#lists.size(transactions)}">
+                    0
+                </h2>
+
+                <p class="card-description">
+                    All stock movement records
+                </p>
+
+            </div>
+
+            <!-- Dispense Transactions -->
+
+            <div class="summary-card">
+
+                <p class="card-label">
+                    Dispense Transactions
+                </p>
+
+                <h2 class="card-value orange-text"
+                    th:text="${#lists.size(transactions.?[
+                    transactionType.name() == 'DISPENSE'])}">
+                    0
+                </h2>
+
+                <p class="card-description">
+                    Medicine stock issued
+                </p>
+
+            </div>
+
+            <!-- Restock Transactions -->
+
+            <div class="summary-card">
+
+                <p class="card-label">
+                    Restock Transactions
+                </p>
+
+                <h2 class="card-value green-text"
+                    th:text="${#lists.size(transactions.?[
+                    transactionType.name() == 'RESTOCK'])}">
+                    0
+                </h2>
+
+                <p class="card-description">
+                    Medicine stock replenished
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Transaction History -->
+
+        <section class="table-card">
+
+            <div class="table-heading">
+
+                <div>
+
+                    <h2>Transaction History</h2>
+
+                    <p>
+                        View all medicine stock movement records.
+                    </p>
+
+                </div>
+
+                <span class="record-label"
+                      th:text="${#lists.size(transactions)}
+                               + ' Records'">
+
+                    0 Records
+
+                </span>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+
+                            <th>Medicine Name</th>
+
+                            <th>Performed By</th>
+
+                            <th>Transaction Type</th>
+
+                            <th>Quantity</th>
+
+                            <th>Date &amp; Time</th>
+
+                            <th>Remarks</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="transaction : ${transactions}">
+
+                            <!-- Transaction ID -->
+
+                            <td class="id-cell"
+                                th:text="${transaction.id}">
+                            </td>
+
+                            <!-- Medicine Name -->
+
+                            <td class="medicine-name"
+                                th:text="${transaction.medicine.medicineName}">
+                            </td>
+
+                            <!-- User Name -->
+
+                            <td th:text="${transaction.user.fullName}">
+                            </td>
+
+                            <!-- Transaction Type -->
+
+                            <td>
+
+                                <span class="type-badge dispense-badge"
+                                      th:if="${transaction.transactionType.name()
+                                               == 'DISPENSE'}">
+
+                                    DISPENSE
+
+                                </span>
+
+                                <span class="type-badge restock-badge"
+                                      th:if="${transaction.transactionType.name()
+                                               == 'RESTOCK'}">
+
+                                    RESTOCK
+
+                                </span>
+
+                            </td>
+
+                            <!-- Quantity -->
+
+                            <td>
+
+                                <span class="quantity-dispense"
+                                      th:if="${transaction.transactionType.name()
+                                               == 'DISPENSE'}"
+                                      th:text="'-' + ${transaction.quantity}">
+
+                                </span>
+
+                                <span class="quantity-restock"
+                                      th:if="${transaction.transactionType.name()
+                                               == 'RESTOCK'}"
+                                      th:text="'+' + ${transaction.quantity}">
+
+                                </span>
+
+                            </td>
+
+                            <!-- Transaction Date and Time -->
+
+                            <td th:text="${#temporals.format(
+                                transaction.transactionTime,
+                                'dd-MM-yyyy HH:mm:ss')}">
+
+                            </td>
+
+                            <!-- Remarks -->
+
+                            <td class="remarks-cell"
+                                th:text="${#strings.isEmpty(transaction.remarks)
+                                         ? '—' : transaction.remarks}">
+
+                            </td>
+
+                        </tr>
+
+                        <!-- Empty State -->
+
+                        <tr th:if="${#lists.isEmpty(transactions)}">
+
+                            <td colspan="7" class="empty-state">
+
+                                <strong>
+                                    No transactions found
+                                </strong>
+
+                                <p>
+                                    Start by dispensing or restocking medicines.
+                                </p>
+
+                                <a th:href="@{/stock/add}"
+                                   class="btn btn-primary">
+
+                                    New Transaction
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+
+        <footer class="page-footer">
+
+            MediTrack · Medical Inventory Management
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

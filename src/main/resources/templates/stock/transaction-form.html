@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>MediTrack - Dispense / Restock</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/stock-transaction.css}">
+
+</head>
+
+<body>
+
+<div class="page-container">
+
+    <!-- Header -->
+
+    <header class="topbar">
+
+        <a th:href="@{/admin/dashboard}" class="brand">
+
+            <span class="brand-icon">✚</span>
+            <span>MediTrack</span>
+
+        </a>
+
+        <div class="header-right">
+
+            <span class="topbar-label">
+                Stock Management
+            </span>
+
+            <form th:action="@{/logout}" method="post">
+
+                <button type="submit" class="logout-btn">
+                    Logout
+                </button>
+
+            </form>
+
+        </div>
+
+    </header>
+
+    <!-- Navigation -->
+
+    <nav class="navigation">
+
+        <a th:href="@{/admin/dashboard}" class="nav-link">
+            Dashboard
+        </a>
+
+        <a th:href="@{/medicines}" class="nav-link">
+            Medicines
+        </a>
+
+        <a th:href="@{/expiry-alerts}" class="nav-link">
+            Expiry Alerts
+        </a>
+
+        <a th:href="@{/stock/add}"
+           class="nav-link active">
+            Dispense / Restock
+        </a>
+
+        <a th:href="@{/stock/transactions}"
+           class="nav-link">
+            Transactions
+        </a>
+
+    </nav>
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+        <section class="page-heading">
+
+            <div>
+
+                <p class="eyebrow">
+                    STOCK MANAGEMENT
+                </p>
+
+                <h1>Dispense / Restock Medicine</h1>
+
+                <p class="subtitle">
+                    Record medicine stock movements
+                    and update inventory.
+                </p>
+
+            </div>
+
+            <a th:href="@{/stock/transactions}"
+               class="btn btn-secondary">
+
+                View Transactions
+
+            </a>
+
+        </section>
+
+        <!-- Error Message -->
+
+        <div class="alert alert-error"
+             th:if="${error != null}"
+             th:text="${error}">
+        </div>
+
+        <!-- Transaction Form -->
+
+        <section class="form-card">
+
+            <div class="form-heading">
+
+                <h2>New Stock Transaction</h2>
+
+                <p>Enter the details of the stock movement.</p>
+
+            </div>
+
+            <form th:action="@{/stock/add}"
+                  method="post"
+                  id="transactionForm"
+                  class="transaction-form">
+
+                <!-- Medicine Selection -->
+
+                <div class="form-group">
+
+                    <label for="medicineId">
+                        Medicine *
+                    </label>
+
+                    <select id="medicineId"
+                            name="medicineId"
+                            required>
+
+                        <option value="">
+                            Select Medicine
+                        </option>
+
+                        <option th:each="medicine : ${medicines}"
+                                th:value="${medicine.id}"
+                                th:text="${medicine.medicineName
+                                + ' - ' + medicine.manufacturer}"
+                                th:attr="data-stock=${medicine.stock},
+                                         data-expiry=${medicine.expiryDate}">
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- Current Stock Information -->
+
+                <div class="stock-info">
+
+                    <div>
+
+                        <p>Current Stock</p>
+
+                        <h3 id="currentStock">—</h3>
+
+                    </div>
+
+                    <div>
+
+                        <p>Expiry Date</p>
+
+                        <h3 id="expiryDate">—</h3>
+
+                    </div>
+
+                </div>
+
+                <!-- Transaction Type -->
+
+                <div class="form-group">
+
+                    <label for="transactionType">
+                        Transaction Type *
+                    </label>
+
+                    <select id="transactionType"
+                            name="transactionType"
+                            required>
+
+                        <option value="">
+                            Select Transaction Type
+                        </option>
+
+                        <option th:each="type : ${transactionTypes}"
+                                th:value="${type}"
+                                th:text="${type}">
+                        </option>
+
+                    </select>
+
+                    <small class="help-text"
+                           id="transactionHelp">
+
+                        Dispense reduces stock.
+                        Restock increases stock.
+
+                    </small>
+
+                </div>
+
+                <!-- Quantity -->
+
+                <div class="form-group">
+
+                    <label for="quantity">
+                        Quantity *
+                    </label>
+
+                    <input type="number"
+                           id="quantity"
+                           name="quantity"
+                           min="1"
+                           max="2147483647"
+                           step="1"
+                           placeholder="Enter quantity"
+                           required>
+
+                </div>
+
+                <!-- Remarks -->
+
+                <div class="form-group">
+
+                    <label for="remarks">
+                        Remarks (Optional)
+                    </label>
+
+                    <textarea id="remarks"
+                              name="remarks"
+                              rows="4"
+                              maxlength="255"
+                              placeholder="Enter transaction remarks...">
+                    </textarea>
+
+                    <small class="help-text">
+                        Maximum 255 characters.
+                    </small>
+
+                </div>
+
+                <!-- Expected Stock -->
+
+                <div class="stock-preview">
+
+                    <p>Expected Stock After Transaction</p>
+
+                    <h3 id="expectedStock">—</h3>
+
+                </div>
+
+                <!-- Validation Message -->
+
+                <p id="validationMessage"
+                   class="validation-message"
+                   role="alert"
+                   aria-live="polite">
+                </p>
+
+                <!-- Form Buttons -->
+
+                <div class="form-actions">
+
+                    <button type="submit"
+                            id="submitButton"
+                            class="btn btn-primary">
+
+                        Submit Transaction
+
+                    </button>
+
+                    <a th:href="@{/stock/transactions}"
+                       class="btn btn-secondary">
+
+                        Cancel
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <footer class="page-footer">
+
+            MediTrack · Medical Inventory Management
+
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- Stock Calculation and Validation -->
+
+<script>
+
+    const medicineSelect =
+        document.getElementById("medicineId");
+
+    const transactionType =
+        document.getElementById("transactionType");
+
+    const quantityInput =
+        document.getElementById("quantity");
+
+    const currentStock =
+        document.getElementById("currentStock");
+
+    const expiryDate =
+        document.getElementById("expiryDate");
+
+    const expectedStock =
+        document.getElementById("expectedStock");
+
+    const validationMessage =
+        document.getElementById("validationMessage");
+
+    const transactionHelp =
+        document.getElementById("transactionHelp");
+
+    const submitButton =
+        document.getElementById("submitButton");
+
+
+    function updateStockPreview() {
+
+        const selectedMedicine =
+            medicineSelect.options[medicineSelect.selectedIndex];
+
+        const type = transactionType.value;
+
+        const quantity = Number(quantityInput.value);
+
+        validationMessage.textContent = "";
+
+        expectedStock.textContent = "—";
+
+        submitButton.disabled = true;
+
+        quantityInput.removeAttribute("max");
+
+        if (!medicineSelect.value) {
+
+            currentStock.textContent = "—";
+
+            expiryDate.textContent = "—";
+
+            return;
+
+        }
+
+        const stock = Number(selectedMedicine.dataset.stock);
+
+        const expiry = selectedMedicine.dataset.expiry;
+
+        currentStock.textContent = stock + " units";
+
+        expiryDate.textContent = expiry;
+
+        const now = new Date();
+
+        const today =
+            now.getFullYear() + "-" +
+            String(now.getMonth() + 1).padStart(2, "0") + "-" +
+            String(now.getDate()).padStart(2, "0");
+
+        if (expiry < today) {
+
+            validationMessage.textContent =
+                "This medicine has expired. Transaction is not allowed.";
+
+            return;
+
+        }
+
+        if (type === "DISPENSE") {
+
+            transactionHelp.textContent =
+                "Dispense will reduce the available medicine stock.";
+
+            quantityInput.max = stock;
+
+        } else if (type === "RESTOCK") {
+
+            transactionHelp.textContent =
+                "Restock will increase the available medicine stock.";
+
+            quantityInput.max = 2147483647 - stock;
+
+        } else {
+
+            transactionHelp.textContent =
+                "Dispense reduces stock. Restock increases stock.";
+
+            return;
+
+        }
+
+        if (!quantityInput.value) {
+
+            return;
+
+        }
+
+        if (!Number.isInteger(quantity) || quantity <= 0) {
+
+            validationMessage.textContent =
+                "Please enter a valid quantity greater than zero.";
+
+            return;
+
+        }
+
+        let newStock;
+
+        if (type === "DISPENSE") {
+
+            if (quantity > stock) {
+
+                validationMessage.textContent =
+                    "Insufficient stock. Available stock: "
+                    + stock + " units.";
+
+                return;
+
+            }
+
+            newStock = stock - quantity;
+
+        } else if (type === "RESTOCK") {
+
+            newStock = stock + quantity;
+
+            if (newStock > 2147483647) {
+
+                validationMessage.textContent =
+                    "Quantity exceeds the maximum supported stock.";
+
+                return;
+
+            }
+
+        }
+
+        expectedStock.textContent = newStock + " units";
+
+        submitButton.disabled = false;
+
+    }
+
+
+    medicineSelect.addEventListener(
+        "change", updateStockPreview
+    );
+
+    transactionType.addEventListener(
+        "change", updateStockPreview
+    );
+
+    quantityInput.addEventListener(
+        "input", updateStockPreview
+    );
+
+    document.getElementById("transactionForm")
+        .addEventListener("submit", function(event) {
+
+            updateStockPreview();
+
+            if (submitButton.disabled) {
+
+                event.preventDefault();
+
+            }
+
+        });
+
+    updateStockPreview();
+
+</script>
+
+</body>
+
+</html>
