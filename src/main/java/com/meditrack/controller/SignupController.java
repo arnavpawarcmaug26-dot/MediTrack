@@ -1,12 +1,12 @@
 package com.meditrack.controller;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import jakarta.validation.Valid;
 
@@ -24,7 +24,8 @@ public class SignupController {
     @GetMapping("/signup")
     public String showSignupForm(Model model) {
 
-        model.addAttribute("signupRequest", new SignupRequest());
+        model.addAttribute(
+                "signupRequest", new SignupRequest());
 
         return "signup";
     }
@@ -33,30 +34,36 @@ public class SignupController {
     public String registerUser(
             @Valid @ModelAttribute("signupRequest") SignupRequest request,
             BindingResult result,
-            Model model,
-            RedirectAttributes redirectAttributes) {
+            Model model) {
 
         if (result.hasErrors()) {
+
+            model.addAttribute(
+                    "errorMessage",
+                    "Please correct the entered details.");
+
             return "signup";
         }
 
         try {
-        	
-        	System.out.println("Full Name = [" + request.getFullName() + "]");
-        	System.out.println("Username  = [" + request.getUsername() + "]");
 
             userService.registerUser(request);
 
-            redirectAttributes.addFlashAttribute(
-                    "successMessage",
-                    "Registration successful! Please log in."
-            );
-
-            return "redirect:/login";
+            return "redirect:/login?registered=true";
 
         } catch (IllegalArgumentException ex) {
 
-            model.addAttribute("errorMessage", ex.getMessage());
+            model.addAttribute(
+                    "errorMessage", ex.getMessage());
+
+            return "signup";
+
+        } catch (DataIntegrityViolationException ex) {
+
+            model.addAttribute(
+                    "errorMessage",
+                    "Unable to create account. Check that your details "
+                    + "are valid and not already registered.");
 
             return "signup";
         }

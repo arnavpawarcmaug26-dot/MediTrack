@@ -1,9 +1,10 @@
-
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
@@ -11,362 +12,292 @@
 
     <link rel="stylesheet"
           th:href="@{/css/admin-dashboard.css}">
+
 </head>
 
 <body>
 
-<div class="page-container">
-
-    <!-- Header -->
-
     <header class="topbar">
 
-        <a th:href="@{/admin/dashboard}" class="brand">
-            <span class="brand-icon">✚</span>
-            <span>MediTrack</span>
+        <a th:href="@{/dashboard}" class="brand">
+            MediTrack
         </a>
 
         <div class="header-right">
 
-            <span class="topbar-label">
-                Admin Panel
-            </span>
+            <span class="topbar-label">Admin Panel</span>
 
-<form th:action="@{/logout}" method="post">
-    <button type="submit" class="logout-btn">
-        Logout
-    </button>
-</form>
+            <form th:action="@{/logout}"
+                  method="post"
+                  class="logout-form">
+
+                <button type="submit" class="logout-btn">
+                    Logout
+                </button>
+
+            </form>
 
         </div>
 
     </header>
 
-    <!-- Navigation -->
+    <div class="app-body">
 
-    <nav class="navigation">
+        <aside class="sidebar">
 
-        <a th:href="@{/admin/dashboard}" class="nav-link active">
-            Dashboard
-        </a>
-
-        <a th:href="@{/medicines}" class="nav-link">
-            Medicines
-        </a>
-
-        <a th:href="@{/expiry-alerts}" class="nav-link">
-            Expiry Alerts
-        </a>
-
-        <a th:href="@{/stock/add}" class="nav-link">
-            Dispense / Restock
-        </a>
-
-        <a th:href="@{/stock/transactions}" class="nav-link">
-            Transactions
-        </a>
-
-        <a href="#staff-details" class="nav-link">
-            Staff Details
-        </a>
-
-    </nav>
-
-    <!-- Main Content -->
-
-    <main class="main-content">
-
-        <!-- Page Heading -->
-
-        <section class="page-heading">
-
-            <div>
-
-                <p class="eyebrow">ADMINISTRATION</p>
-
-                <h1>Admin Dashboard</h1>
-
-                <p class="subtitle">
-                    Monitor and manage your medical inventory
-                    and staff.
-                </p>
-
-            </div>
-
-            <a th:href="@{/medicines/add}"
-               class="btn btn-primary">
-
-                + Add Medicine
-
+            <a th:href="@{/dashboard}"
+               class="sidebar-link active">
+                Dashboard
             </a>
 
-        </section>
+            <a th:href="@{/medicines}"
+               class="sidebar-link">
+                Medicines
+            </a>
 
-        <!-- Dashboard Content -->
+            <a th:href="@{/expiry-alerts}"
+               class="sidebar-link">
+                Expiry Alerts
+            </a>
 
-        <div th:if="${dashboard != null}">
+            <a th:href="@{/stock/add}"
+               class="sidebar-link">
+                Dispense / Restock
+            </a>
 
-            <!-- Summary Cards -->
+            <a th:href="@{/stock/transactions}"
+               class="sidebar-link">
+                Transactions
+            </a>
 
-            <section class="summary-grid">
+            <a href="#staff-details"
+               th:if="${dashboard != null}"
+               class="sidebar-link">
+                Staff Details
+            </a>
 
-                <!-- Total Medicines -->
+        </aside>
 
-                <a th:href="@{/medicines}"
-                   class="summary-card">
+        <main class="main-content">
 
-                    <div class="card-icon blue">✚</div>
+            <section class="page-header">
 
-                    <p class="card-label">
-                        Total Medicines
+                <div>
+                    <h1>Admin Dashboard</h1>
+
+                    <p class="subtitle">
+                        Monitor medicine inventory and staff details.
                     </p>
-
-                    <h2 class="card-value blue-text"
-                        th:text="${dashboard.totalMedicines}">
-                        0
-                    </h2>
-
-                    <p class="card-description">
-                        Registered medicines
-                    </p>
-
-                </a>
-
-                <!-- Total Categories -->
-
-                <a th:href="@{/medicines}"
-                   class="summary-card">
-
-                    <div class="card-icon blue">▦</div>
-
-                    <p class="card-label">
-                        Total Categories
-                    </p>
-
-                    <h2 class="card-value blue-text"
-                        th:text="${dashboard.totalCategories}">
-                        0
-                    </h2>
-
-                    <p class="card-description">
-                        Medicine categories
-                    </p>
-
-                </a>
-
-                <!-- Available Stock -->
-
-                <a th:href="@{/medicines}"
-                   class="summary-card">
-
-                    <div class="card-icon green">▣</div>
-
-                    <p class="card-label">
-                        Total Available Stock
-                    </p>
-
-                    <h2 class="card-value green-text"
-                        th:text="${dashboard.totalAvailableStock}">
-                        0
-                    </h2>
-
-                    <p class="card-description">
-                        Non-expired medicine units
-                    </p>
-
-                </a>
-
-                <!-- Low Stock Medicines -->
-
-                <a th:href="@{/medicines}"
-                   class="summary-card">
-
-                    <div class="card-icon orange">⚠</div>
-
-                    <p class="card-label">
-                        Low Stock Medicines
-                    </p>
-
-                    <h2 class="card-value orange-text"
-                        th:text="${dashboard.lowStockMedicines}">
-                        0
-                    </h2>
-
-                    <p class="card-description">
-                        Medicines requiring attention
-                    </p>
-
-                </a>
-
-                <!-- Expired Medicines -->
-
-                <a th:href="@{/expiry-alerts/expired}"
-                   class="summary-card">
-
-                    <div class="card-icon red">✕</div>
-
-                    <p class="card-label">
-                        Expired Medicines
-                    </p>
-
-                    <h2 class="card-value red-text"
-                        th:text="${dashboard.expiredMedicines}">
-                        0
-                    </h2>
-
-                    <p class="card-description">
-                        Medicines past expiry date
-                    </p>
-
-                </a>
-
-                <!-- Medicines Nearing Expiry -->
-
-                <a th:href="@{/expiry-alerts/soon}"
-                   class="summary-card">
-
-                    <div class="card-icon orange">◷</div>
-
-                    <p class="card-label">
-                        Medicines Nearing Expiry
-                    </p>
-
-                    <h2 class="card-value orange-text"
-                        th:text="${dashboard.medicinesNearingExpiry}">
-                        0
-                    </h2>
-
-                    <p class="card-description">
-                        Expiry within the next 15 days
-                    </p>
-
-                </a>
-
-            </section>
-
-            <!-- Quick Actions -->
-
-            <section class="quick-actions">
-
-                <h2>Quick Actions</h2>
-
-                <div class="action-buttons">
-
-                    <a th:href="@{/medicines}"
-                       class="quick-action">
-                        Manage Medicines
-                    </a>
-
-                    <a th:href="@{/stock/add}"
-                       class="quick-action">
-                        Dispense / Restock
-                    </a>
-
-                    <a th:href="@{/stock/transactions}"
-                       class="quick-action">
-                        View Transactions
-                    </a>
-
-                    <a th:href="@{/expiry-alerts}"
-                       class="quick-action">
-                        View Expiry Alerts
-                    </a>
-
                 </div>
 
+                <a th:href="@{/medicines/add}"
+                   class="btn-primary">
+                    Add Medicine
+                </a>
+
             </section>
 
-            <!-- Staff Details -->
+            <div th:if="${dashboard != null}">
 
-            <section class="table-card" id="staff-details">
+                <section class="summary-grid">
 
-                <div class="table-heading">
+                    <a th:href="@{/medicines}"
+                       class="summary-card">
 
-                    <div>
-
-                        <h2>Staff Details</h2>
-
-                        <p>
-                            View registered staff members.
+                        <p class="card-label">
+                            Total Medicines
                         </p>
+
+                        <h2 class="card-value blue-text"
+                            th:text="${dashboard.totalMedicines}">
+                            0
+                        </h2>
+
+                    </a>
+
+                    <a th:href="@{/medicines}"
+                       class="summary-card">
+
+                        <p class="card-label">
+                            Total Categories
+                        </p>
+
+                        <h2 class="card-value blue-text"
+                            th:text="${dashboard.totalCategories}">
+                            0
+                        </h2>
+
+                    </a>
+
+                    <a th:href="@{/medicines}"
+                       class="summary-card">
+
+                        <p class="card-label">
+                            Total Available Stock
+                        </p>
+
+                        <h2 class="card-value green-text"
+                            th:text="${dashboard.totalAvailableStock}">
+                            0
+                        </h2>
+
+                    </a>
+
+                    <a th:href="@{/medicines}"
+                       class="summary-card">
+
+                        <p class="card-label">
+                            Low Stock Medicines
+                        </p>
+
+                        <h2 class="card-value orange-text"
+                            th:text="${dashboard.lowStockMedicines}">
+                            0
+                        </h2>
+
+                    </a>
+
+                    <a th:href="@{/expiry-alerts/expired}"
+                       class="summary-card">
+
+                        <p class="card-label">
+                            Expired Medicines
+                        </p>
+
+                        <h2 class="card-value red-text"
+                            th:text="${dashboard.expiredMedicines}">
+                            0
+                        </h2>
+
+                    </a>
+
+                    <a th:href="@{/expiry-alerts/soon}"
+                       class="summary-card">
+
+                        <p class="card-label">
+                            Medicines Nearing Expiry
+                        </p>
+
+                        <h2 class="card-value orange-text"
+                            th:text="${dashboard.medicinesNearingExpiry}">
+                            0
+                        </h2>
+
+                    </a>
+
+                </section>
+
+                <section class="quick-actions">
+
+                    <h2>Quick Actions</h2>
+
+                    <div class="action-buttons">
+
+                        <a th:href="@{/medicines}"
+                           class="quick-action">
+                            View Medicines
+                        </a>
+
+                        <a th:href="@{/stock/add}"
+                           class="quick-action">
+                            Dispense / Restock
+                        </a>
+
+                        <a th:href="@{/stock/transactions}"
+                           class="quick-action">
+                            Transaction History
+                        </a>
+
+                        <a th:href="@{/expiry-alerts}"
+                           class="quick-action">
+                            Expiry Alerts
+                        </a>
 
                     </div>
 
-                    <span class="record-label"
-                          th:text="${#lists.size(dashboard.staffDetails)}
-                                   + ' Staff Members'">
-                        0 Staff Members
-                    </span>
+                </section>
 
-                </div>
+                <section class="table-card"
+                         id="staff-details">
 
-                <div class="table-wrapper">
+                    <div class="table-heading">
 
-                    <table>
+                        <h2>Staff Details</h2>
 
-                        <thead>
+                        <span class="record-label"
+                              th:text="${#lists.size(dashboard.staffDetails)}
+                              + ' Staff Members'">
+                            0 Staff Members
+                        </span>
 
-                        <tr>
-                            <th>Staff ID</th>
-                            <th>Full Name</th>
-                            <th>Role</th>
-                        </tr>
+                    </div>
 
-                        </thead>
+                    <div class="table-wrapper">
 
-                        <tbody>
+                        <table>
 
-                        <tr th:each="staff : ${dashboard.staffDetails}">
+                            <thead>
+                                <tr>
+                                    <th>Staff ID</th>
+                                    <th>Staff Name</th>
+                                    <th>Role</th>
+                                </tr>
+                            </thead>
 
-                            <td class="id-cell"
-                                th:text="${staff.staffId}">
-                            </td>
+                            <tbody>
 
-                            <td class="staff-name"
-                                th:text="${staff.staffName}">
-                            </td>
+                                <tr th:each="staff :
+                                            ${dashboard.staffDetails}">
 
-                            <td>
-                                <span class="role-badge">
-                                    Staff
-                                </span>
-                            </td>
+                                    <td th:text="${staff.staffId}">
+                                    </td>
 
-                        </tr>
+                                    <td class="staff-name"
+                                        th:text="${staff.staffName}">
+                                    </td>
 
-                        <tr th:if="${#lists.isEmpty(dashboard.staffDetails)}">
+                                    <td>
+                                        <span class="role-badge">
+                                            Staff
+                                        </span>
+                                    </td>
 
-                            <td colspan="3" class="empty-state">
-                                No staff members found.
-                            </td>
+                                </tr>
 
-                        </tr>
+                                <tr th:if="${#lists.isEmpty(
+                                             dashboard.staffDetails)}">
 
-                        </tbody>
+                                    <td colspan="3"
+                                        class="empty-state">
+                                        No staff members found.
+                                    </td>
 
-                    </table>
+                                </tr>
 
-                </div>
+                            </tbody>
 
-            </section>
+                        </table>
 
-        </div>
+                    </div>
 
-        <div class="empty-state" th:if="${dashboard == null}">
-            Dashboard details are currently unavailable.
-        </div>
+                </section>
 
-        <!-- Footer -->
+            </div>
 
-        <footer class="page-footer">
+            <div class="empty-state"
+                 th:if="${dashboard == null}">
 
-            MediTrack · Medical Inventory Management
+                Dashboard information is unavailable.
 
-        </footer>
+            </div>
 
-    </main>
+            <footer class="page-footer">
+                MediTrack · Medical Inventory Management
+            </footer>
 
-</div>
+        </main>
+
+    </div>
 
 </body>
 

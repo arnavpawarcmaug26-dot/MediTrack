@@ -21,16 +21,32 @@ public class UserService {
     @Transactional
     public void registerUser(SignupRequest request) {
 
-        if (userRepository.existsByUsername(request.getUsername())) {
-            throw new IllegalArgumentException("Username already exists");
+        if (userRepository.existsByUsername(
+                request.getUsername())) {
+
+            throw new IllegalArgumentException(
+                    "Username already exists");
         }
 
-        if (userRepository.existsByEmail(request.getEmail())) {
-            throw new IllegalArgumentException("Email already registered");
+        if (userRepository.existsByEmail(
+                request.getEmail())) {
+
+            throw new IllegalArgumentException(
+                    "Email already registered");
         }
 
-        if (!request.getPassword().equals(request.getConfirmPassword())) {
-            throw new IllegalArgumentException("Passwords do not match");
+        if (userRepository.existsByPhone(
+                request.getPhone())) {
+
+            throw new IllegalArgumentException(
+                    "Phone number already registered");
+        }
+
+        if (!request.getPassword().equals(
+                request.getConfirmPassword())) {
+
+            throw new IllegalArgumentException(
+                    "Passwords do not match");
         }
 
         User user = new User();
@@ -40,10 +56,9 @@ public class UserService {
         user.setEmail(request.getEmail());
         user.setPhone(request.getPhone());
 
-        // Never store plain-text passwords
-        user.setPassword(passwordEncoder.encode(request.getPassword()));
+        user.setPassword(
+                passwordEncoder.encode(request.getPassword()));
 
-        // All public registrations are STAFF
         user.setRole(UserRole.ROLE_STAFF);
 
         userRepository.save(user);

@@ -1,62 +1,251 @@
-
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 
 <head>
-    <title th:text="${pageTitle}">Medicine Form</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title th:text="${pageTitle + ' - MediTrack'}">
+        MediTrack - Medicine Form
+    </title>
+
+    <link rel="stylesheet"
+          href="/css/medicine.css?v=3"
+          th:href="@{/css/medicine.css(v=3)}">
 </head>
 
-<body>
+<body class="medicine-form-page">
 
-    <h1 th:text="${pageTitle}">Medicine Form</h1>
+    <!-- Header -->
+    <header class="topbar">
 
-    <form th:action="@{/medicines/save}"
-          th:object="${medicine}"
-          method="post">
+        <a th:href="@{/dashboard}" class="brand">
+            MediTrack
+        </a>
 
-        <input type="hidden" th:field="*{id}">
+        <div class="header-right">
 
-        <p>
-            <label>Medicine Name:</label>
-            <input type="text" th:field="*{medicineName}" required>
-        </p>
+            <span class="topbar-label">
+                Medicine Management
+            </span>
 
-        <p>
-            <label>Manufacturer:</label>
-            <input type="text" th:field="*{manufacturer}" required>
-        </p>
+            <form th:action="@{/logout}"
+                  method="post"
+                  class="logout-form">
 
-        <p>
-            <label>Category:</label>
-            <select th:field="*{category}" required>
-                <option value="">Select Category</option>
-                <option th:each="category : ${categories}"
-                        th:value="${category}"
-                        th:text="${category}">
-                </option>
-            </select>
-        </p>
+                <button type="submit" class="logout-btn">
+                    Logout
+                </button>
 
-        <p>
-            <label>Expiry Date:</label>
-            <input type="date" th:field="*{expiryDate}" required>
-        </p>
+            </form>
 
-        <p>
-            <label>Stock:</label>
-            <input type="number" th:field="*{stock}" min="0" required>
-        </p>
+        </div>
 
-        <p>
-            <label>Stock Threshold:</label>
-            <input type="number" th:field="*{stockThreshold}" min="0" required>
-        </p>
+    </header>
 
-        <button type="submit">Save Medicine</button>
+    <div class="app-body">
 
-        <a th:href="@{/medicines}">Cancel</a>
+        <!-- Sidebar -->
+        <aside class="sidebar">
 
-    </form>
+            <a th:href="@{/dashboard}" class="sidebar-link">
+                Dashboard
+            </a>
+
+            <a th:href="@{/medicines}" class="sidebar-link active">
+                Medicines
+            </a>
+
+            <a th:href="@{/expiry-alerts}" class="sidebar-link">
+                Expiry Alerts
+            </a>
+
+            <a th:href="@{/stock/add}" class="sidebar-link">
+                Dispense / Restock
+            </a>
+
+            <a th:href="@{/stock/transactions}" class="sidebar-link">
+                Transactions
+            </a>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <section class="page-header">
+
+                <div>
+
+                    <h1 th:text="${pageTitle}">
+                        Add Medicine
+                    </h1>
+
+                    <p class="subtitle">
+                        Enter and manage medicine inventory details.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- Success Message -->
+            <div class="alert alert-success"
+                 th:if="${successMessage}"
+                 th:text="${successMessage}">
+            </div>
+
+            <!-- Error Message -->
+            <div class="alert alert-error"
+                 th:if="${errorMessage}"
+                 th:text="${errorMessage}">
+            </div>
+
+            <!-- Medicine Form -->
+            <section class="medicine-form-card">
+
+                <div class="form-heading">
+
+                    <h2>Medicine Information</h2>
+
+                    <p>Enter the required medicine details.</p>
+
+                </div>
+
+                <form th:action="@{/medicines/save}"
+                      th:object="${medicine}"
+                      method="post"
+                      class="medicine-form">
+
+                    <input type="hidden" th:field="*{id}">
+
+                    <div class="form-grid">
+
+                        <!-- Medicine Name -->
+                        <div class="form-group">
+
+                            <label for="medicineName">
+                                Medicine Name *
+                            </label>
+
+                            <input type="text"
+                                   th:field="*{medicineName}"
+                                   placeholder="Enter medicine name"
+                                   maxlength="100"
+                                   required>
+
+                        </div>
+
+                        <!-- Manufacturer -->
+                        <div class="form-group">
+
+                            <label for="manufacturer">
+                                Manufacturer *
+                            </label>
+
+                            <input type="text"
+                                   th:field="*{manufacturer}"
+                                   placeholder="Enter manufacturer name"
+                                   maxlength="100"
+                                   required>
+
+                        </div>
+
+                        <!-- Category -->
+                        <div class="form-group">
+
+                            <label for="category">
+                                Category *
+                            </label>
+
+                            <select th:field="*{category}" required>
+
+                                <option value="">
+                                    Select Category
+                                </option>
+
+                                <option th:each="category : ${categories}"
+                                        th:value="${category}"
+                                        th:text="${category}">
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- Expiry Date -->
+                        <div class="form-group">
+
+                            <label for="expiryDate">
+                                Expiry Date *
+                            </label>
+
+                            <input type="date"
+                                   th:field="*{expiryDate}"
+                                   required>
+
+                        </div>
+
+                        <!-- Stock -->
+                        <div class="form-group">
+
+                            <label for="stock">
+                                Stock *
+                            </label>
+
+                            <input type="number"
+                                   th:field="*{stock}"
+                                   min="0"
+                                   required>
+
+                        </div>
+
+                        <!-- Stock Threshold -->
+                        <div class="form-group">
+
+                            <label for="stockThreshold">
+                                Stock Threshold *
+                            </label>
+
+                            <input type="number"
+                                   th:field="*{stockThreshold}"
+                                   min="0"
+                                   required>
+
+                            <small class="help-text">
+                                Minimum desired stock quantity.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Form Buttons -->
+                    <div class="form-actions">
+
+                        <button type="submit" class="btn-primary">
+                            Save Medicine
+                        </button>
+
+                        <a th:href="@{/medicines}" class="btn-secondary">
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- Footer -->
+            <footer class="page-footer">
+                MediTrack · Medical Inventory Management
+            </footer>
+
+        </main>
+
+    </div>
 
 </body>
+
 </html>

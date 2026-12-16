@@ -1,146 +1,255 @@
-
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>MediTrack - Medicine Inventory</title>
 
-    <link rel="stylesheet" th:href="@{/css/medicine.css}">
+    <link rel="stylesheet"
+          href="/css/medicine.css?v=3"
+          th:href="@{/css/medicine.css(v=3)}">
 </head>
-<body>
 
-<div class="page-container">
+<body class="medicine-form-page medicine-inventory-page">
 
+    <!-- Header -->
     <header class="topbar">
-        <div class="brand">
-            <span class="brand-icon">✚</span>
-            <span>MediTrack</span>
+
+        <a th:href="@{/dashboard}" class="brand">
+            MediTrack
+        </a>
+
+        <div class="header-right">
+
+            <span class="topbar-label">
+                Medicine Management
+            </span>
+
+            <form th:action="@{/logout}"
+                  method="post"
+                  class="logout-form">
+
+                <button type="submit" class="logout-btn">
+                    Logout
+                </button>
+
+            </form>
+
         </div>
-        <span class="topbar-label">Inventory Management</span>
+
     </header>
 
-    <main class="main-content">
+    <div class="app-body">
 
-        <section class="page-heading">
-            <div>
-                <p class="eyebrow">INVENTORY</p>
-                <h1>Medicine Inventory</h1>
-                <p class="subtitle">Manage and monitor your medicines.</p>
-            </div>
+        <!-- Sidebar -->
+        <aside class="sidebar">
 
-            <a th:href="@{/medicines/add}" class="btn btn-primary">
-                <span>＋</span> Add Medicine
+            <a th:href="@{/dashboard}" class="sidebar-link">
+                Dashboard
             </a>
-        </section>
 
-        <div class="alert alert-success"
-             th:if="${successMessage}"
-             th:text="${successMessage}">
-        </div>
+            <a th:href="@{/medicines}" class="sidebar-link active">
+                Medicines
+            </a>
 
-        <div class="alert alert-error"
-             th:if="${errorMessage}"
-             th:text="${errorMessage}">
-        </div>
+            <a th:href="@{/expiry-alerts}" class="sidebar-link">
+                Expiry Alerts
+            </a>
 
-        <section class="table-card">
+            <a th:href="@{/stock/add}" class="sidebar-link">
+                Dispense / Restock
+            </a>
 
-            <div class="table-heading">
+            <a th:href="@{/stock/transactions}" class="sidebar-link">
+                Transactions
+            </a>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Page Heading -->
+            <section class="page-header">
+
                 <div>
-                    <h2>All Medicines</h2>
-                    <p>View and manage your medicine records.</p>
+
+                    <h1>Medicine Inventory</h1>
+
+                    <p class="subtitle">
+                        Manage and monitor your medicines.
+                    </p>
+
                 </div>
-                <span class="record-label">Medicine Records</span>
+
+                <a th:href="@{/medicines/add}" class="btn-primary">
+                    Add Medicine
+                </a>
+
+            </section>
+
+            <!-- Success Message -->
+            <div class="alert alert-success"
+                 th:if="${successMessage}"
+                 th:text="${successMessage}">
             </div>
 
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Medicine Name</th>
-                            <th>Manufacturer</th>
-                            <th>Category</th>
-                            <th>Expiry Date</th>
-                            <th>Stock</th>
-                            <th>Threshold</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        <tr th:each="medicine : ${medicines}">
-                            <td class="id-cell" th:text="${medicine.id}"></td>
-
-                            <td class="medicine-name"
-                                th:text="${medicine.medicineName}"></td>
-
-                            <td th:text="${medicine.manufacturer}"></td>
-
-                            <td>
-                                <span class="category-badge"
-                                      th:text="${medicine.category}"></span>
-                            </td>
-
-                            <td th:text="${medicine.expiryDate}"></td>
-
-                            <td>
-                                <span class="stock-value"
-                                      th:text="${medicine.stock}"></span>
-                            </td>
-
-                            <td th:text="${medicine.stockThreshold}"></td>
-
-                            <td>
-                                <div class="action-buttons">
-                                    <a class="action-link view-link"
-                                       th:href="@{/medicines/{id}(id=${medicine.id})}">
-                                        View
-                                    </a>
-
-                                    <a class="action-link edit-link"
-                                       th:href="@{/medicines/{id}/edit(id=${medicine.id})}">
-                                        Edit
-                                    </a>
-
-                                    <form
-                                        th:action="@{/medicines/{id}/delete(id=${medicine.id})}"
-                                        method="post"
-                                        class="delete-form">
-
-                                        <button type="submit"
-                                                class="action-link delete-link"
-                                                onclick="return confirm('Are you sure you want to delete this medicine?')">
-                                            Delete
-                                        </button>
-                                    </form>
-                                </div>
-                            </td>
-                        </tr>
-
-                        <tr th:if="${#lists.isEmpty(medicines)}">
-                            <td colspan="8" class="empty-state">
-                           
-                                <strong>No medicines found</strong>
-                                <p>Start by adding your first medicine.</p>
-                                <a th:href="@{/medicines/add}" class="btn btn-primary">
-                                    Add Medicine
-                                </a>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+            <!-- Error Message -->
+            <div class="alert alert-error"
+                 th:if="${errorMessage}"
+                 th:text="${errorMessage}">
             </div>
 
-        </section>
+            <!-- Inventory Table -->
+            <section class="table-card">
 
-        <footer class="page-footer">
-            MediTrack · Medicine Inventory Management
-        </footer>
+                <div class="table-heading">
 
-    </main>
-</div>
+                    <h2>All Medicines</h2>
+
+                    <span class="record-label"
+                          th:text="${#lists.size(medicines) + ' Medicines'}">
+
+                        0 Medicines
+
+                    </span>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>ID</th>
+                                <th>Medicine Name</th>
+                                <th>Manufacturer</th>
+                                <th>Category</th>
+                                <th>Expiry Date</th>
+                                <th>Stock</th>
+                                <th>Threshold</th>
+                                <th>Actions</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr th:each="medicine, stat : ${medicines}">
+
+                                <!-- ID -->
+                                <td th:text="${stat.count}"></td>
+
+                                <!-- Medicine Name -->
+                                <td class="medicine-name"
+                                    th:text="${medicine.medicineName}">
+                                </td>
+
+                                <!-- Manufacturer -->
+                                <td th:text="${medicine.manufacturer}">
+                                </td>
+
+                                <!-- Category -->
+                                <td>
+
+                                    <span class="category-badge"
+                                          th:text="${medicine.category}">
+                                    </span>
+
+                                </td>
+
+                                <!-- Expiry Date -->
+                                <td th:text="${#temporals.format(medicine.expiryDate, 'dd-MM-yyyy')}">
+                                </td>
+
+                                <!-- Stock -->
+                                <td>
+
+                                    <span class="stock-value"
+                                          th:classappend="${medicine.stock lt medicine.stockThreshold} ? 'low-stock' : ''"
+                                          th:text="${medicine.stock}">
+                                    </span>
+
+                                </td>
+
+                                <!-- Stock Threshold -->
+                                <td th:text="${medicine.stockThreshold}">
+                                </td>
+
+                                <!-- Actions -->
+                                <td>
+
+                                    <div class="action-buttons">
+
+                                        <!-- View -->
+                                        <a class="action-link view-link"
+                                           th:href="@{/medicines/{id}(id=${medicine.id})}">
+
+                                            View
+
+                                        </a>
+
+                                        <!-- Edit -->
+                                        <a class="action-link edit-link"
+                                           th:href="@{/medicines/{id}/edit(id=${medicine.id})}">
+
+                                            Edit
+
+                                        </a>
+
+                                        <!-- Delete -->
+                                        <form th:action="@{/medicines/{id}/delete(id=${medicine.id})}"
+                                              method="post"
+                                              class="delete-form">
+
+                                            <button type="submit"
+                                                    class="action-link delete-link"
+                                                    onclick="return confirm('Are you sure you want to delete this medicine?')">
+
+                                                Delete
+
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                            <!-- Empty Table -->
+                            <tr th:if="${#lists.isEmpty(medicines)}">
+
+                                <td colspan="8" class="empty-state">
+
+                                    No medicines found.
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- Footer -->
+            <footer class="page-footer">
+                MediTrack · Medical Inventory Management
+            </footer>
+
+        </main>
+
+    </div>
 
 </body>
+
 </html>

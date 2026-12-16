@@ -1,66 +1,290 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
+
     <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>MediTrack - Expiry Alerts</title>
-    <link rel="stylesheet" th:href="@{/css/expiry-alerts.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/expiry-alerts.css}">
+
 </head>
+
 <body>
-<div class="container">
-    <h1>Medicine Expiry Alerts</h1>
-    <p>Monitor expired and near-expiry medicines.</p>
 
-    <div class="summary">
-        <div class="card expired-card">
-            <h3>Expired Medicines</h3>
-            <h2 th:text="${expiredCount}">0</h2>
-        </div>
-        <div class="card soon-card">
-            <h3>Expiring Soon</h3>
-            <h2 th:text="${expiringSoonCount}">0</h2>
-        </div>
-    </div>
+<div class="page-container">
 
-    <nav class="filters">
-        <a th:href="@{/expiry-alerts}">All Alerts</a>
-        <a th:href="@{/expiry-alerts/expired}">Expired</a>
-        <a th:href="@{/expiry-alerts/soon}">Expiring Soon</a>
+    <!-- Header -->
+
+    <header class="topbar">
+
+        <a th:href="@{/dashboard}" class="brand">
+
+            <span class="brand-icon">✚</span>
+
+            <span>MediTrack</span>
+
+        </a>
+
+        <div class="header-right">
+
+            <span class="topbar-label">
+                Expiry Management
+            </span>
+
+            <form th:action="@{/logout}" method="post">
+
+                <button type="submit" class="logout-btn">
+                    Logout
+                </button>
+
+            </form>
+
+        </div>
+
+    </header>
+
+    <!-- Navigation -->
+
+    <nav class="navigation">
+
+        <a th:href="@{/dashboard}"
+           class="nav-link">
+            Dashboard
+        </a>
+
+        <a th:href="@{/medicines}"
+           class="nav-link">
+            Medicines
+        </a>
+
+        <a th:href="@{/expiry-alerts}"
+           class="nav-link active">
+            Expiry Alerts
+        </a>
+
+        <a th:href="@{/stock/add}"
+           class="nav-link">
+            Dispense / Restock
+        </a>
+
+        <a th:href="@{/stock/transactions}"
+           class="nav-link">
+            Transactions
+        </a>
+
     </nav>
 
-    <h2 th:text="${pageTitle}">All Expiry Alerts</h2>
+    <!-- Main Content -->
 
-    <table>
-        <thead>
-        <tr>
-            <th>ID</th>
-            <th>Medicine Name</th>
-            <th>Manufacturer</th>
-            <th>Expiry Date</th>
-            <th>Stock</th>
-            <th>Days Remaining</th>
-            <th>Status</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="item : ${expiryAlerts}">
-            <td th:text="${item.id}"></td>
-            <td th:text="${item.medicineName}"></td>
-            <td th:text="${item.manufacturer}"></td>
-            <td th:text="${#temporals.format(item.expiryDate, 'dd-MM-yyyy')}"></td>
-            <td th:text="${item.stock}"></td>
-            <td th:text="${item.daysRemaining}"></td>
-            <td>
-                <span th:if="${item.status == 'EXPIRED'}"
-                      class="status expired">Expired</span>
-                <span th:if="${item.status == 'EXPIRING_SOON'}"
-                      class="status soon">Expiring Soon</span>
-            </td>
-        </tr>
-        <tr th:if="${#lists.isEmpty(expiryAlerts)}">
-            <td colspan="7" class="empty">No expiry alerts found.</td>
-        </tr>
-        </tbody>
-    </table>
+    <main class="main-content">
+
+        <section class="page-heading">
+
+            <div>
+
+                <h1>Medicine Expiry Alerts</h1>
+
+                <p class="subtitle">
+                    Monitor expired and near-expiry medicines.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Summary Cards -->
+
+        <section class="summary-grid">
+
+            <a th:href="@{/expiry-alerts/expired}"
+               class="summary-card">
+
+                <p class="card-label">
+                    Expired Medicines
+                </p>
+
+                <h2 class="card-value red-text"
+                    th:text="${expiredCount}">
+                    0
+                </h2>
+
+            </a>
+
+            <a th:href="@{/expiry-alerts/soon}"
+               class="summary-card">
+
+                <p class="card-label">
+                    Expiring Soon
+                </p>
+
+                <h2 class="card-value orange-text"
+                    th:text="${expiringSoonCount}">
+                    0
+                </h2>
+
+            </a>
+
+        </section>
+
+        <!-- Filter Buttons -->
+
+        <nav class="filters">
+
+            <a th:href="@{/expiry-alerts}"
+               class="filter-btn"
+               th:classappend="${pageTitle == 'All Expiry Alerts'}
+                               ? ' selected' : ''">
+
+                All Alerts
+
+            </a>
+
+            <a th:href="@{/expiry-alerts/expired}"
+               class="filter-btn"
+               th:classappend="${pageTitle == 'Expired Medicines'}
+                               ? ' selected' : ''">
+
+                Expired
+
+            </a>
+
+            <a th:href="@{/expiry-alerts/soon}"
+               class="filter-btn"
+               th:classappend="${pageTitle == 'Expiring Soon Medicines'}
+                               ? ' selected' : ''">
+
+                Expiring Soon
+
+            </a>
+
+        </nav>
+
+        <!-- Expiry Alerts Table -->
+
+        <section class="table-card">
+
+            <div class="table-heading">
+
+                <div>
+
+                    <h2 th:text="${pageTitle}">
+                        All Expiry Alerts
+                    </h2>
+
+                    <p>Medicine expiry information</p>
+
+                </div>
+
+                <span class="record-label"
+                      th:text="${#lists.size(expiryAlerts)}
+                               + ' Records'">
+
+                    0 Records
+
+                </span>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>Medicine Name</th>
+                            <th>Manufacturer</th>
+                            <th>Expiry Date</th>
+                            <th>Stock</th>
+                            <th>Days Remaining</th>
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="item : ${expiryAlerts}">
+
+                            <td class="id-cell"
+                                th:text="${item.id}">
+                            </td>
+
+                            <td class="medicine-name"
+                                th:text="${item.medicineName}">
+                            </td>
+
+                            <td th:text="${item.manufacturer}">
+                            </td>
+
+                            <td th:text="${#temporals.format(
+                                item.expiryDate, 'dd-MM-yyyy')}">
+                            </td>
+
+                            <td th:text="${item.stock}">
+                            </td>
+
+                            <td th:text="${item.daysRemaining}">
+                            </td>
+
+                            <td>
+
+                                <span class="status expired"
+                                      th:if="${item.status == 'EXPIRED'}">
+
+                                    Expired
+
+                                </span>
+
+                                <span class="status soon"
+                                      th:if="${item.status == 'EXPIRING_SOON'}">
+
+                                    Expiring Soon
+
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                        <tr th:if="${#lists.isEmpty(expiryAlerts)}">
+
+                            <td colspan="7"
+                                class="empty-state">
+
+                                No expiry alerts found.
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer class="page-footer">
+
+            MediTrack · Medical Inventory Management
+
+        </footer>
+
+    </main>
+
 </div>
+
 </body>
+
 </html>
