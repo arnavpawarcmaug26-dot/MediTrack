@@ -96,14 +96,25 @@ public class SecurityConfig {
 
             // Handle unauthorized and forbidden requests
             .exceptionHandling(exception -> exception
-                .accessDeniedHandler((request, response, ex) -> {
-                    System.out.println("ACCESS DENIED");
-                    System.out.println("Request URI: " + request.getRequestURI());
-                    System.out.println("Request Method: " + request.getMethod());
-                    System.out.println("Reason: " + ex.getMessage());
+            		.accessDeniedHandler((request, response, ex) -> {
 
-                    response.sendError(403, "Access Denied");
-                })
+            		    System.out.println("ACCESS DENIED");
+            		    System.out.println("Request URI: " + request.getRequestURI());
+
+            		    String path = request.getServletPath();
+
+            		    if ("GET".equals(request.getMethod()) &&
+            		            (path.startsWith("/admin/") ||
+            		             path.startsWith("/staff/"))) {
+
+            		        response.sendRedirect(
+            		                request.getContextPath() + "/login");
+
+            		    } else {
+
+            		        response.sendError(403, "Access Denied");
+            		    }
+            		})
 
                 .authenticationEntryPoint((request, response, ex) -> {
                     if (request.getRequestURI().startsWith("/api/")) {
