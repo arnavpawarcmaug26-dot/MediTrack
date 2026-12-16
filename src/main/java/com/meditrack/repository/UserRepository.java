@@ -11,4 +11,8 @@ import com.meditrack.entities.UserRole;
 public interface UserRepository extends JpaRepository<User, Long> {
     List<User> findByRole(UserRole role);
     Optional<User> findByUsername(String username);
+    
+    boolean existsByUsername(String username);
+
+    boolean existsByEmail(String email);
 }

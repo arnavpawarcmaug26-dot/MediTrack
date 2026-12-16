@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediTrack | Medical Inventory Management</title>
+
+    <link rel="stylesheet" th:href="@{/css/home.css}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a th:href="@{/}" class="brand">
+            <span class="brand-icon">✚</span>
+            <span>MediTrack</span>
+        </a>
+
+        <nav>
+            <a th:href="@{/login}" class="nav-login">Login</a>
+            <a th:href="@{/signup}" class="nav-signup">Get Started</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <span class="eyebrow">SMART MEDICAL INVENTORY MANAGEMENT</span>
+
+                <h1>
+                    Simplifying Medical
+                    <span>Inventory Management</span>
+                </h1>
+
+                <p th:text="${message}">
+                    Manage your medical inventory with ease.
+                </p>
+
+                <div class="hero-actions">
+                    <a th:href="@{/login}" class="btn-primary">
+                        Login to MediTrack →
+                    </a>
+
+                    <a th:href="@{/signup}" class="btn-secondary">
+                        Create an Account
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="visual-card">
+                    <div class="visual-icon">✚</div>
+                    <h2>Inventory Overview</h2>
+                    <p>Everything your medical inventory needs, in one place.</p>
+
+                    <div class="visual-feature">
+                        <span>✓</span> Medicine Management
+                    </div>
+                    <div class="visual-feature">
+                        <span>✓</span> Stock Monitoring
+                    </div>
+                    <div class="visual-feature">
+                        <span>✓</span> Expiry Tracking
+                    </div>
+                    <div class="visual-feature">
+                        <span>✓</span> Inventory Reports
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="section-heading">
+                <span>WHAT WE OFFER</span>
+                <h2>Everything in one place</h2>
+                <p>Keep your medical inventory organized and under control.</p>
+            </div>
+
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <div class="feature-icon">▦</div>
+                    <h3>Medicine Management</h3>
+                    <p>Manage medicine details, categories and availability.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">⌁</div>
+                    <h3>Stock Monitoring</h3>
+                    <p>Track stock additions, reductions and transaction history.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">◷</div>
+                    <h3>Expiry Alerts</h3>
+                    <p>Identify expired and soon-to-expire medicines.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon">▤</div>
+                    <h3>Reports</h3>
+                    <p>Get a clear overview of your medical inventory.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 MediTrack. Medical Inventory Management System.</p>
+    </footer>
+
+</body>
+</html>
