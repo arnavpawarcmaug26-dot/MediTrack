@@ -1,4 +1,3 @@
-
 package com.meditrack.service;
 
 import java.util.List;
@@ -20,6 +19,23 @@ public class MedicineServiceImpl implements MedicineService {
     @Override
     public List<Medicine> getAllMedicines() {
         return medicineRepository.findAll();
+    }
+
+    @Override
+    public List<Medicine> searchMedicines(String keyword) {
+
+        if (keyword == null || keyword.trim().isEmpty()) {
+            return medicineRepository.findAll();
+        }
+
+        String search = keyword.trim().toLowerCase();
+
+        return medicineRepository.findAll().stream()
+                .filter(m ->
+                        (m.getMedicineName() != null && m.getMedicineName().toLowerCase().contains(search))
+                        || (m.getManufacturer() != null && m.getManufacturer().toLowerCase().contains(search))
+                        || (m.getCategory() != null && m.getCategory().name().toLowerCase().contains(search)))
+                .toList();
     }
 
     @Override
