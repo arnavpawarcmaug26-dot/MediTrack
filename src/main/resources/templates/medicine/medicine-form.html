@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <head>
     <meta charset="UTF-8">
@@ -19,7 +20,15 @@
     <!-- Header -->
     <header class="topbar">
 
-        <a th:href="@{/dashboard}" class="brand">
+        <a th:href="@{/admin/dashboard}"
+           sec:authorize="hasRole('ADMIN')"
+           class="brand">
+            MediTrack
+        </a>
+
+        <a th:href="@{/staff/dashboard}"
+           sec:authorize="hasRole('STAFF')"
+           class="brand">
             MediTrack
         </a>
 
@@ -48,7 +57,15 @@
         <!-- Sidebar -->
         <aside class="sidebar">
 
-            <a th:href="@{/dashboard}" class="sidebar-link">
+            <a th:href="@{/admin/dashboard}"
+               sec:authorize="hasRole('ADMIN')"
+               class="sidebar-link">
+                Dashboard
+            </a>
+
+            <a th:href="@{/staff/dashboard}"
+               sec:authorize="hasRole('STAFF')"
+               class="sidebar-link">
                 Dashboard
             </a>
 

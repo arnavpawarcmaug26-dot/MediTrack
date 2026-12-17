@@ -1,4 +1,3 @@
-
 package com.meditrack.controller;
 
 import org.springframework.stereotype.Controller;
@@ -21,10 +20,14 @@ public class MedicineController {
 
     // READ ALL
     @GetMapping
-    public String getAllMedicines(Model model) {
+    public String getAllMedicines(
+            @RequestParam(name = "keyword", required = false) String keyword,
+            Model model) {
 
         model.addAttribute("medicines",
-                medicineService.getAllMedicines());
+                medicineService.searchMedicines(keyword));
+
+        model.addAttribute("keyword", keyword);
 
         return "medicine/medlist";
     }

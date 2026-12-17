@@ -21,7 +21,7 @@
 
     <header class="topbar">
 
-        <a th:href="@{/dashboard}" class="brand">
+        <a th:href="@{/admin/dashboard}" class="brand">
 
             MediTrack
 
@@ -57,7 +57,7 @@
 
         <aside class="sidebar">
 
-            <a th:href="@{/dashboard}"
+            <a th:href="@{/admin/dashboard}"
                class="sidebar-link active">
 
                 Dashboard
@@ -400,9 +400,7 @@
 
                                 <tr th:each="staff, stat : ${dashboard.staffDetails}">
 
-    <td th:text="${stat.count}"></td>
-
-                                    </td>
+                                    <td th:text="${stat.count}"></td>
 
                                     <td class="staff-name"
                                         th:text="${staff.staffName}">

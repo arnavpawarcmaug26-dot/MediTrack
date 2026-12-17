@@ -10,6 +10,9 @@ public interface MedicineService {
     // Read all medicines
     List<Medicine> getAllMedicines();
 
+    // Search medicines by keyword
+    List<Medicine> searchMedicines(String keyword);
+
     // Read one medicine
     Optional<Medicine> getMedicineById(Long id);
 
@@ -18,5 +21,5 @@ public interface MedicineService {
 
     // Delete medicine
     void deleteMedicine(Long id);
-
+ 
 }
