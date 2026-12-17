@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Staff - MediTrack</title>
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+<body>
+
+<div class="auth-container">
+
+    <h1>Add Staff Member</h1>
+
+    <p th:if="${errorMessage}"
+       th:text="${errorMessage}"></p>
+
+    <form th:action="@{/admin/users/save}"
+          th:object="${signupRequest}"
+          method="post">
+
+        <label>Full Name</label>
+        <input type="text" th:field="*{fullName}">
+        <small th:errors="*{fullName}"></small>
+
+        <label>Username</label>
+        <input type="text" th:field="*{username}">
+        <small th:errors="*{username}"></small>
+
+        <label>Email</label>
+        <input type="email" th:field="*{email}">
+        <small th:errors="*{email}"></small>
+
+        <label>Phone</label>
+        <input type="text" th:field="*{phone}">
+        <small th:errors="*{phone}"></small>
+
+        <label>Password</label>
+        <input type="password" th:field="*{password}">
+        <small th:errors="*{password}"></small>
+
+        <label>Confirm Password</label>
+        <input type="password" th:field="*{confirmPassword}">
+        <small th:errors="*{confirmPassword}"></small>
+
+        <button type="submit">Create Staff Account</button>
+
+    </form>
+
+    <a th:href="@{/admin/users}">Back to Staff Management</a>
+
+</div>
+
+</body>
+</html>

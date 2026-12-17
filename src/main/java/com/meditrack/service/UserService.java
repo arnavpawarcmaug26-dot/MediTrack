@@ -3,6 +3,8 @@ package com.meditrack.service;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import java.util.List;
+import java.util.Optional;
 
 import com.meditrack.dto.SignupRequest;
 import com.meditrack.entities.User;
@@ -62,5 +64,31 @@ public class UserService {
         user.setRole(UserRole.ROLE_STAFF);
 
         userRepository.save(user);
+    }
+    
+    public List<User> getAllStaff() {
+        return userRepository.findByRole(UserRole.ROLE_STAFF);
+    }
+
+    @Transactional
+    public void deleteStaff(Long id) {
+
+        User user = userRepository.findById(id)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("User not found"));
+
+        // Only Staff accounts can be deleted
+        if (user.getRole() != UserRole.ROLE_STAFF) {
+            throw new IllegalArgumentException(
+                    "Admin accounts cannot be deleted");
+        }
+
+        // Protect existing transaction history
+        if (!user.getStockTransactions().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Cannot delete staff member with existing transactions");
+        }
+
+        userRepository.delete(user);
     }
 }

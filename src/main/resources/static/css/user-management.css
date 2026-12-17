@@ -1,0 +1,128 @@
+
+/* User Management Page */
+
+.user-management {
+    padding: 35px 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.user-management h1 {
+    color: #172554;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.user-management > p {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+
+
+/* Add Staff Button */
+
+.user-management .btn-primary {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 11px 20px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.user-management .btn-primary:hover {
+    background: #1d4ed8;
+}
+
+/* Staff Table */
+
+.staff-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.07);
+    margin-top: 20px;
+}
+
+.staff-table thead {
+    background: #172554;
+    color: white;
+}
+
+.staff-table th,
+.staff-table td {
+    padding: 15px 18px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.staff-table th {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.staff-table td {
+    color: #334155;
+    font-size: 14px;
+}
+
+.staff-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.staff-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Delete Button */
+
+.staff-table button {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.staff-table button:hover {
+    background: #fecaca;
+}
+
+/* Back Link */
+
+.user-management > a:last-child {
+    display: inline-block;
+    margin-top: 20px;
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.user-management > a:last-child:hover {
+    text-decoration: underline;
+}
+
+/* Responsive table */
+
+@media (max-width: 768px) {
+    .user-management {
+        padding: 20px 12px;
+        overflow-x: auto;
+    }
+
+    .staff-table {
+        min-width: 750px;
+    }
+}
+

@@ -1,57 +1,174 @@
-
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-
 <head>
-    <title>Medicine Details</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Details | MediTrack</title>
+
+    <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
+
+    <style>
+        .medicine-details {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 30px;
+        }
+
+        .details-header {
+            margin-bottom: 25px;
+        }
+
+        .details-header h1 {
+            color: #172554;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .details-header p {
+            color: #64748b;
+        }
+
+        .details-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(15, 23, 42, 0.08);
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .detail-item {
+            padding: 15px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+
+        .detail-item strong {
+            display: block;
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .detail-item span {
+            color: #172554;
+            font-size: 16px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .details-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .details-actions a {
+            padding: 11px 20px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-btn {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .edit-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        .edit-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .back-btn:hover {
+            background: #cbd5e1;
+        }
+
+        @media (max-width: 600px) {
+            .medicine-details {
+                padding: 15px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-    <h1>Medicine Details</h1>
+<main class="medicine-details">
 
-    <p>
-        <strong>ID:</strong>
-        <span th:text="${medicine.id}"></span>
-    </p>
+    <div class="details-header">
+        <h1>Medicine Details</h1>
+        <p>View complete information about this medicine.</p>
+    </div>
 
-    <p>
-        <strong>Name:</strong>
-        <span th:text="${medicine.medicineName}"></span>
-    </p>
+    <section class="details-card">
 
-    <p>
-        <strong>Manufacturer:</strong>
-        <span th:text="${medicine.manufacturer}"></span>
-    </p>
+        <div class="details-grid">
 
-    <p>
-        <strong>Category:</strong>
-        <span th:text="${medicine.category}"></span>
-    </p>
+            <div class="detail-item">
+                <strong>Medicine ID</strong>
+                <span th:text="${medicine.id}">1</span>
+            </div>
 
-    <p>
-        <strong>Expiry Date:</strong>
-        <span th:text="${medicine.expiryDate}"></span>
-    </p>
+            <div class="detail-item">
+                <strong>Medicine Name</strong>
+                <span th:text="${medicine.medicineName}">Paracetamol</span>
+            </div>
 
-    <p>
-        <strong>Stock:</strong>
-        <span th:text="${medicine.stock}"></span>
-    </p>
+            <div class="detail-item">
+                <strong>Manufacturer</strong>
+                <span th:text="${medicine.manufacturer}">ABC Pharma</span>
+            </div>
 
-    <p>
-        <strong>Stock Threshold:</strong>
-        <span th:text="${medicine.stockThreshold}"></span>
-    </p>
+            <div class="detail-item">
+                <strong>Category</strong>
+                <span th:text="${medicine.category}">Tablet</span>
+            </div>
 
-    <a th:href="@{/medicines}">Back to Inventory</a>
+            <div class="detail-item">
+                <strong>Expiry Date</strong>
+                <span th:text="${medicine.expiryDate}">2027-12-31</span>
+            </div>
 
-    |
+            <div class="detail-item">
+                <strong>Available Stock</strong>
+                <span th:text="${medicine.stock}">100</span>
+            </div>
 
-    <a th:href="@{/medicines/{id}/edit(id=${medicine.id})}">
-        Edit Medicine
-    </a>
+            <div class="detail-item">
+                <strong>Stock Threshold</strong>
+                <span th:text="${medicine.stockThreshold}">20</span>
+            </div>
+
+        </div>
+
+        <div class="details-actions">
+            <a th:href="@{/medicines}" class="back-btn">
+                Back to Inventory
+            </a>
+
+            <a th:href="@{/medicines/{id}/edit(id=${medicine.id})}"
+               class="edit-btn">
+                Edit Medicine
+            </a>
+        </div>
+
+    </section>
+
+</main>
 
 </body>
 </html>
