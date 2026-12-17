@@ -1,5 +1,4 @@
-
-/* User Management Page */
+/* ---------- User Management Page ---------- */
 
 .user-management {
     padding: 35px 40px;
@@ -20,8 +19,7 @@
 }
 
 
-
-/* Add Staff Button */
+/* ---------- Add Staff Button ---------- */
 
 .user-management .btn-primary {
     display: inline-block;
@@ -38,7 +36,8 @@
     background: #1d4ed8;
 }
 
-/* Staff Table */
+
+/* ---------- Staff Table ---------- */
 
 .staff-table {
     width: 100%;
@@ -82,7 +81,8 @@
     border-bottom: none;
 }
 
-/* Delete Button */
+
+/* ---------- Delete Button ---------- */
 
 .staff-table button {
     background: #fee2e2;
@@ -99,7 +99,8 @@
     background: #fecaca;
 }
 
-/* Back Link */
+
+/* ---------- Back Link ---------- */
 
 .user-management > a:last-child {
     display: inline-block;
@@ -113,9 +114,229 @@
     text-decoration: underline;
 }
 
-/* Responsive table */
+
+/* ---------- Add Staff Member Page ---------- */
+
+.staff-form-page {
+    background: #f4f7fb;
+    color: #243247;
+    min-height: 100vh;
+}
+
+.staff-form-main {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 32px 40px;
+}
+
+.staff-form-page .page-header {
+    margin-bottom: 28px;
+}
+
+.staff-form-page .page-header h1 {
+    color: #172d49;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.staff-form-page .subtitle {
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* ---------- Staff Form Card ---------- */
+
+.staff-form-card {
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(30, 55, 85, 0.05);
+}
+
+
+/* ---------- Form Heading ---------- */
+
+.staff-form-heading {
+    padding: 26px 30px;
+    border-bottom: 1px solid #e8edf3;
+}
+
+.staff-form-heading h2 {
+    font-size: 21px;
+    color: #203650;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.staff-form-heading p {
+    font-size: 14px;
+    color: #718096;
+    line-height: 1.6;
+}
+
+
+/* ---------- Form Content ---------- */
+
+.staff-form {
+    padding: 28px 30px;
+}
+
+
+/* ---------- Two Column Form Layout ---------- */
+
+.staff-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 25px;
+}
+
+
+/* ---------- Form Groups ---------- */
+
+.staff-form-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.staff-form-group label {
+    display: block;
+    font-size: 14px;
+    color: #334155;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+
+/* ---------- Input Fields ---------- */
+
+.staff-form-group input {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    background: #ffffff;
+    border: 1px solid #dce2e9;
+    border-radius: 7px;
+    color: #243247;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.staff-form-group input::placeholder {
+    color: #94a3b8;
+    font-weight: 400;
+}
+
+.staff-form-group input:focus {
+    border-color: #247de0;
+    box-shadow: 0 0 0 3px rgba(36, 125, 224, 0.12);
+}
+
+
+/* ---------- Field Validation Errors ---------- */
+
+.staff-form-group .field-error {
+    display: block;
+    color: #dc2626;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 6px;
+}
+
+
+/* ---------- Form Error Alert ---------- */
+
+.staff-form-alert {
+    background: #fdebec;
+    color: #b53038;
+    border: 1px solid #f1c4c7;
+    border-radius: 7px;
+    padding: 14px 16px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* ---------- Form Buttons ---------- */
+
+.staff-form-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-top: 1px solid #edf0f5;
+    margin-top: 30px;
+    padding-top: 24px;
+}
+
+.staff-form-actions .btn-primary {
+    padding: 12px 20px;
+    background: #247de0;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.staff-form-actions .btn-primary:hover {
+    background: #1768c2;
+}
+
+
+/* ---------- Cancel Button ---------- */
+
+.staff-cancel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 20px;
+    background: #ffffff;
+    border: 1px solid #dce2e9;
+    border-radius: 7px;
+    color: #526176;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.staff-cancel-btn:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+}
+
+
+/* ---------- Footer ---------- */
+
+.staff-form-page .page-footer {
+    padding: 28px 0 10px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+
+/* ---------- Responsive Layout ---------- */
 
 @media (max-width: 768px) {
+
     .user-management {
         padding: 20px 12px;
         overflow-x: auto;
@@ -124,5 +345,40 @@
     .staff-table {
         min-width: 750px;
     }
+
+    .staff-form-main {
+        padding: 24px 18px;
+    }
+
+    .staff-form-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .staff-form-heading {
+        padding: 22px;
+    }
+
+    .staff-form {
+        padding: 22px;
+    }
+
+    .staff-form-page .page-header h1 {
+        font-size: 24px;
+    }
+
 }
 
+@media (max-width: 480px) {
+
+    .staff-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .staff-form-actions .btn-primary,
+    .staff-cancel-btn {
+        width: 100%;
+    }
+
+}

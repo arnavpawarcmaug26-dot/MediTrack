@@ -28,6 +28,7 @@ button {
     cursor: pointer;
 }
 
+
 /* ---------- Header ---------- */
 
 .topbar {
@@ -81,6 +82,7 @@ button {
     background: #294563;
 }
 
+
 /* ---------- Main Layout ---------- */
 
 .app-body {
@@ -88,6 +90,7 @@ button {
     flex: 1;
     min-height: calc(100vh - 68px);
 }
+
 
 /* ---------- Blue Sidebar ---------- */
 
@@ -122,6 +125,30 @@ button {
     font-weight: 600;
 }
 
+
+/* ---------- Registration Requests Sidebar ---------- */
+
+.registration-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.request-count {
+    display: inline-block;
+    background: #247de0;
+    color: #ffffff;
+    min-width: 23px;
+    padding: 3px 7px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+
 /* ---------- Main Content ---------- */
 
 .main-content {
@@ -152,6 +179,7 @@ button {
     line-height: 1.6;
 }
 
+
 /* ---------- Primary Button ---------- */
 
 .btn-primary {
@@ -172,6 +200,7 @@ button {
 .btn-primary:hover {
     background: #1768c2;
 }
+
 
 /* ---------- Dashboard Cards ---------- */
 
@@ -228,6 +257,42 @@ button {
     color: #d34d4d;
 }
 
+
+/* ---------- Registration Notification ---------- */
+
+.registration-notification {
+    background: #edf5ff;
+    border: 1px solid #dce8fa;
+    border-left: 4px solid #247de0;
+    border-radius: 9px;
+    padding: 22px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.notification-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.notification-content h2 {
+    color: #203650;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.notification-content p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
 /* ---------- Quick Actions ---------- */
 
 .quick-actions {
@@ -266,6 +331,7 @@ button {
     border-color: #247de0;
     color: #ffffff;
 }
+
 
 /* ---------- Staff Table ---------- */
 
@@ -354,6 +420,7 @@ tbody tr:hover {
     font-weight: 600;
 }
 
+
 /* ---------- Empty State ---------- */
 
 .empty-state {
@@ -364,6 +431,7 @@ tbody tr:hover {
     white-space: normal;
 }
 
+
 /* ---------- Footer ---------- */
 
 .page-footer {
@@ -373,6 +441,7 @@ tbody tr:hover {
     font-size: 12px;
 }
 
+
 /* ---------- Keyboard Accessibility ---------- */
 
 a:focus-visible,
@@ -380,6 +449,7 @@ button:focus-visible {
     outline: 3px solid #2785e8;
     outline-offset: 3px;
 }
+
 
 /* ---------- Responsive Layout ---------- */
 
@@ -445,6 +515,16 @@ button:focus-visible {
 
     .table-heading {
         padding: 18px;
+    }
+
+    .registration-notification {
+        padding: 18px;
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .registration-notification .btn-primary {
+        width: 100%;
     }
 
 }

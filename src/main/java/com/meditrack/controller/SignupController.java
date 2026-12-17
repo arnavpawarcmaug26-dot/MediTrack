@@ -21,6 +21,7 @@ public class SignupController {
 
     private final UserService userService;
 
+    // Display signup page
     @GetMapping("/signup")
     public String showSignupForm(Model model) {
 
@@ -30,12 +31,14 @@ public class SignupController {
         return "signup";
     }
 
+    // Register a new staff account
     @PostMapping("/signup")
     public String registerUser(
             @Valid @ModelAttribute("signupRequest") SignupRequest request,
             BindingResult result,
             Model model) {
 
+        // Check form validation errors
         if (result.hasErrors()) {
 
             model.addAttribute(
@@ -47,8 +50,10 @@ public class SignupController {
 
         try {
 
+            // Account will be saved with PENDING status
             userService.registerUser(request);
 
+            // Redirect to login page after successful registration
             return "redirect:/login?registered=true";
 
         } catch (IllegalArgumentException ex) {

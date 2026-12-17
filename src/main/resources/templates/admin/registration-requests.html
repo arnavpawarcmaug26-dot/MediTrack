@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>MediTrack - Registration Requests</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/registration-requests.css}">
+
+</head>
+
+<body>
+
+    <!-- Top Header -->
+
+    <header class="topbar">
+
+        <a th:href="@{/admin/dashboard}" class="brand">
+
+            MediTrack
+
+        </a>
+
+        <div class="header-right">
+
+            <span class="topbar-label">
+                Admin Panel
+            </span>
+
+            <form th:action="@{/logout}" method="post">
+
+                <button type="submit" class="logout-btn">
+
+                    Logout
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </header>
+
+    <div class="app-body">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <a th:href="@{/admin/dashboard}"
+               class="sidebar-link">
+
+                Dashboard
+
+            </a>
+
+            <a th:href="@{/medicines}"
+               class="sidebar-link">
+
+                Medicines
+
+            </a>
+
+            <a th:href="@{/expiry-alerts}"
+               class="sidebar-link">
+
+                Expiry Alerts
+
+            </a>
+
+            <a th:href="@{/stock/add}"
+               class="sidebar-link">
+
+                Dispense / Restock
+
+            </a>
+
+            <a th:href="@{/stock/transactions}"
+               class="sidebar-link">
+
+                Transactions
+
+            </a>
+
+            <a th:href="@{/admin/dashboard} + '#staff-details'"
+               class="sidebar-link">
+
+                Staff Details
+
+            </a>
+
+            <a th:href="@{/admin/registration-requests}"
+               class="sidebar-link active"
+               aria-current="page">
+
+                <span>Registration Requests</span>
+
+                <span class="request-count"
+                      th:text="${pendingCount}">
+
+                    0
+
+                </span>
+
+            </a>
+
+        </aside>
+
+        <!-- Main Content -->
+
+        <main class="main-content">
+
+            <!-- Page Heading -->
+
+            <section class="page-header">
+
+                <div>
+
+                    <h1>Registration Requests</h1>
+
+                    <p class="subtitle">
+
+                        Review and manage new staff account requests.
+
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- Success Messages -->
+
+            <div th:if="${param.approved != null}"
+                 class="alert alert-success"
+                 role="status">
+
+                Staff account approved successfully!
+
+            </div>
+
+            <div th:if="${param.rejected != null}"
+                 class="alert alert-success"
+                 role="status">
+
+                Staff registration request rejected successfully.
+
+            </div>
+
+            <!-- Error Message -->
+
+            <div th:if="${param.error != null}"
+                 class="alert alert-error"
+                 role="alert">
+
+                Unable to process the request.
+                The account may have already been processed.
+
+            </div>
+
+            <!-- Summary Cards -->
+
+            <section class="summary-grid">
+
+                <div class="summary-card">
+
+                    <div class="label">
+
+                        Pending Requests
+
+                    </div>
+
+                    <div class="value warning"
+                         th:text="${pendingCount}">
+
+                        0
+
+                    </div>
+
+                    <p>Awaiting administrator approval</p>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="label">
+
+                        Approved Staff
+
+                    </div>
+
+                    <div class="value success"
+                         th:text="${approvedCount}">
+
+                        0
+
+                    </div>
+
+                    <p>Staff accounts granted access</p>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="label">
+
+                        Rejected Requests
+
+                    </div>
+
+                    <div class="value danger"
+                         th:text="${rejectedCount}">
+
+                        0
+
+                    </div>
+
+                    <p>Registration requests denied</p>
+
+                </div>
+
+            </section>
+
+            <!-- Pending Registration Requests -->
+
+            <section class="table-card">
+
+                <div class="table-heading">
+
+                    <div>
+
+                        <h2>Pending Registration Requests</h2>
+
+                        <p>Accept or deny new staff accounts.</p>
+
+                    </div>
+
+                    <span class="record-label"
+                          th:text="${pendingCount} + ' Requests'">
+
+                        0 Requests
+
+                    </span>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>ID</th>
+
+                                <th>Full Name</th>
+
+                                <th>Username</th>
+
+                                <th>Email</th>
+
+                                <th>Phone Number</th>
+
+                                <th>Status</th>
+
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr th:each="user, stat : ${pendingRequests}">
+
+    <td th:text="${stat.count}"></td>
+
+                                <td class="staff-name"
+                                    th:text="${user.fullName}">
+
+                                </td>
+
+                                <td th:text="${user.username}"></td>
+
+                                <td th:text="${user.email}"></td>
+
+                                <td th:text="${user.phone}"></td>
+
+                                <td>
+
+                                    <span class="status-badge pending">
+
+                                        Pending
+
+                                    </span>
+
+                                </td>
+
+                                <td>
+
+                                    <div class="action-buttons">
+
+                                        <!-- Accept Button -->
+
+                                        <form method="post"
+                                              th:action="@{/admin/registration-requests/{id}/approve(id=${user.id})}">
+
+                                            <button type="submit"
+                                                    class="btn-accept"
+                                                    onclick="return confirm('Approve this staff account?')">
+
+                                                Accept
+
+                                            </button>
+
+                                        </form>
+
+                                        <!-- Deny Button -->
+
+                                        <form method="post"
+                                              th:action="@{/admin/registration-requests/{id}/reject(id=${user.id})}">
+
+                                            <button type="submit"
+                                                    class="btn-deny"
+                                                    onclick="return confirm('Reject this registration request?')">
+
+                                                Deny
+
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                            <!-- Empty State -->
+
+                            <tr th:if="${#lists.isEmpty(pendingRequests)}">
+
+                                <td colspan="7" class="empty-state">
+
+                                    No pending registration requests.
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- Approved Staff Accounts -->
+
+            <section class="table-card">
+
+                <div class="table-heading">
+
+                    <div>
+
+                        <h2>Approved Staff Accounts</h2>
+
+                        <p>Staff members with approved access.</p>
+
+                    </div>
+
+                    <span class="record-label"
+                          th:text="${approvedCount} + ' Staff Members'">
+
+                        0 Staff Members
+
+                    </span>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>ID</th>
+
+                                <th>Full Name</th>
+
+                                <th>Username</th>
+
+                                <th>Email</th>
+
+                                <th>Phone Number</th>
+
+                                <th>Status</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr th:each="user, stat : ${approvedRequests}">
+
+    <td th:text="${stat.count}"></td>
+                                <td class="staff-name"
+                                    th:text="${user.fullName}">
+
+                                </td>
+
+                                <td th:text="${user.username}"></td>
+
+                                <td th:text="${user.email}"></td>
+
+                                <td th:text="${user.phone}"></td>
+
+                                <td>
+
+                                    <span class="status-badge approved">
+
+                                        Approved
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                            <tr th:if="${#lists.isEmpty(approvedRequests)}">
+
+                                <td colspan="6" class="empty-state">
+
+                                    No approved staff accounts found.
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- Rejected Registration Requests -->
+
+            <section class="table-card">
+
+                <div class="table-heading">
+
+                    <div>
+
+                        <h2>Rejected Registration Requests</h2>
+
+                        <p>Accounts that have been denied access.</p>
+
+                    </div>
+
+                    <span class="record-label"
+                          th:text="${rejectedCount} + ' Requests'">
+
+                        0 Requests
+
+                    </span>
+
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>ID</th>
+
+                                <th>Full Name</th>
+
+                                <th>Username</th>
+
+                                <th>Email</th>
+
+                                <th>Phone Number</th>
+
+                                <th>Status</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                           <tr th:each="user, stat : ${rejectedRequests}">
+
+    <td th:text="${stat.count}"></td>
+                                <td class="staff-name"
+                                    th:text="${user.fullName}">
+
+                                </td>
+
+                                <td th:text="${user.username}"></td>
+
+                                <td th:text="${user.email}"></td>
+
+                                <td th:text="${user.phone}"></td>
+
+                                <td>
+
+                                    <span class="status-badge rejected">
+
+                                        Rejected
+
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                            <tr th:if="${#lists.isEmpty(rejectedRequests)}">
+
+                                <td colspan="6" class="empty-state">
+
+                                    No rejected registration requests.
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <footer class="page-footer">
+
+                MediTrack · Medical Inventory Management
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

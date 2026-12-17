@@ -42,6 +42,10 @@ public class User extends BaseEntity {
 	@Column(name="role", nullable= false)
 	private UserRole role;
 	
+	@Enumerated(EnumType.STRING)
+	@Column(name = "account_status", nullable = false)
+	private AccountStatus accountStatus = AccountStatus.PENDING;
+	
 	@OneToMany(mappedBy="user")
 	@ToString.Exclude
 	private List<StockTransaction> stockTransactions = new ArrayList<>();

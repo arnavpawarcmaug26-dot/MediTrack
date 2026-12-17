@@ -1,81 +1,188 @@
-
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
     <title>MediTrack - Login</title>
+
     <link rel="stylesheet" th:href="@{/css/auth.css}">
+
 </head>
+
 <body>
 
-<header class="topbar">
-    <div class="brand">
-        <div class="brand-icon">✚</div>
-        MediTrack
-    </div>
-    <span class="topbar-label">Medical Inventory Management</span>
-</header>
+    <!-- Top Navigation Bar -->
 
-<main class="auth-container">
-    <div class="auth-card">
+    <header class="topbar">
 
-        <div class="auth-heading">
-            <div class="eyebrow">WELCOME BACK</div>
-            <h1>Login to MediTrack</h1>
-            <p>Enter your credentials to access your account.</p>
+        <div class="brand">
+
+            <div class="brand-icon">✚</div>
+
+            MediTrack
+
         </div>
 
-        <div th:if="${param.error}" class="alert alert-error">
-            Invalid username or password.
-        </div>
+        <span class="topbar-label">
+            Medical Inventory Management
+        </span>
 
-        <div th:if="${param.logout}" class="alert alert-success">
-            You have been logged out successfully.
-        </div>
+    </header>
 
-        <div th:if="${successMessage}"
-             th:text="${successMessage}"
-             class="alert alert-success">
-        </div>
-<div class="alert alert-success"
-     th:if="${param.registered != null}">
+    <!-- Login Content -->
 
-    Registration successful! Please log in.
+    <main class="auth-container">
 
-</div>
-        <form th:action="@{/login}" method="post">
+        <div class="auth-card">
 
-            <div class="form-group">
-                <label for="username">Username</label>
-                <input type="text"
-                       id="username"
-                       name="username"
-                       placeholder="Enter your username"
-                       required>
+            <div class="auth-heading">
+
+                <div class="eyebrow">WELCOME BACK</div>
+
+                <h1>Login to MediTrack</h1>
+
+                <p>Enter your credentials to access your account.</p>
+
             </div>
 
-            <div class="form-group">
-                <label for="password">Password</label>
-                <input type="password"
-                       id="password"
-                       name="password"
-                       placeholder="Enter your password"
-                       required>
+            <!-- Invalid Login Credentials -->
+
+            <div th:if="${param.error != null}"
+                 class="alert alert-error">
+
+                Invalid username or password.
+
             </div>
 
-            <button type="submit" class="btn-primary">
-                Login
-            </button>
-        </form>
+            <!-- Pending Account Message -->
 
-        <div class="auth-footer">
-            Don't have an account?
-            <a th:href="@{/signup}">Create an account</a>
+            <div th:if="${param.pending != null}"
+                 class="alert alert-error">
+
+                <strong>Account Pending Approval</strong>
+
+                <p>
+                    Your account is awaiting administrator approval.
+                    Please log in after your account has been approved.
+                </p>
+
+            </div>
+
+            <!-- Rejected Account Message -->
+
+            <div th:if="${param.rejected != null}"
+                 class="alert alert-error">
+
+                <strong>Registration Request Rejected</strong>
+
+                <p>
+                    Your registration request has been rejected
+                    by the administrator.
+                </p>
+
+            </div>
+
+            <!-- Logout Success Message -->
+
+            <div th:if="${param.logout != null}"
+                 class="alert alert-success">
+
+                You have been logged out successfully.
+
+            </div>
+
+            <!-- Other Success Messages -->
+
+            <div th:if="${successMessage}"
+                 th:text="${successMessage}"
+                 class="alert alert-success">
+
+            </div>
+
+            <!-- Registration Success Message -->
+
+            <div th:if="${param.registered != null}"
+                 class="alert alert-success">
+
+                <strong>Registration Successful!</strong>
+
+                <p>
+                    Your account has been created successfully.
+                    Please wait for administrator approval
+                    before logging in.
+                </p>
+
+            </div>
+
+            <!-- Login Form -->
+
+            <form th:action="@{/login}" method="post">
+
+                <!-- Username -->
+
+                <div class="form-group">
+
+                    <label for="username">
+                        Username
+                    </label>
+
+                    <input type="text"
+                           id="username"
+                           name="username"
+                           placeholder="Enter your username"
+                           autocomplete="username"
+                           required>
+
+                </div>
+
+                <!-- Password -->
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           placeholder="Enter your password"
+                           autocomplete="current-password"
+                           required>
+
+                </div>
+
+                <!-- Login Button -->
+
+                <button type="submit" class="btn-primary">
+
+                    Login
+
+                </button>
+
+            </form>
+
+            <!-- Signup Link -->
+
+            <div class="auth-footer">
+
+                Don't have an account?
+
+                <a th:href="@{/signup}">
+                    Create an account
+                </a>
+
+            </div>
+
         </div>
 
-    </div>
-</main>
+    </main>
 
 </body>
+
 </html>

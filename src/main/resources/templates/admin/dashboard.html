@@ -17,22 +17,32 @@
 
 <body>
 
+    <!-- Top Navigation Bar -->
+
     <header class="topbar">
 
         <a th:href="@{/dashboard}" class="brand">
+
             MediTrack
+
         </a>
 
         <div class="header-right">
 
-            <span class="topbar-label">Admin Panel</span>
+            <span class="topbar-label">
+
+                Admin Panel
+
+            </span>
 
             <form th:action="@{/logout}"
                   method="post"
                   class="logout-form">
 
                 <button type="submit" class="logout-btn">
+
                     Logout
+
                 </button>
 
             </form>
@@ -43,153 +53,266 @@
 
     <div class="app-body">
 
+        <!-- Sidebar -->
+
         <aside class="sidebar">
 
             <a th:href="@{/dashboard}"
                class="sidebar-link active">
+
                 Dashboard
+
             </a>
 
             <a th:href="@{/medicines}"
                class="sidebar-link">
+
                 Medicines
+
             </a>
 
             <a th:href="@{/expiry-alerts}"
                class="sidebar-link">
+
                 Expiry Alerts
+
             </a>
 
             <a th:href="@{/stock/add}"
                class="sidebar-link">
+
                 Dispense / Restock
+
             </a>
 
             <a th:href="@{/stock/transactions}"
                class="sidebar-link">
+
                 Transactions
+
             </a>
 
             <a href="#staff-details"
                th:if="${dashboard != null}"
                class="sidebar-link">
+
                 Staff Details
+
             </a>
+
+            <!-- Existing User Management -->
+
             <a th:href="@{/admin/users}"
-   				class="sidebar-link">
-    			User Management
-			</a>
+               class="sidebar-link">
+
+                User Management
+
+            </a>
+
+            <!-- New Registration Requests -->
+
+            <a th:href="@{/admin/registration-requests}"
+               class="sidebar-link registration-link">
+
+                <span>Registration Requests</span>
+
+                <span class="request-count"
+                      th:text="${pendingCount}">
+
+                    0
+
+                </span>
+
+            </a>
 
         </aside>
 
+        <!-- Main Content -->
+
         <main class="main-content">
+
+            <!-- Page Header -->
 
             <section class="page-header">
 
                 <div>
+
                     <h1>Admin Dashboard</h1>
 
                     <p class="subtitle">
+
                         Monitor medicine inventory and staff details.
+
                     </p>
+
                 </div>
 
                 <a th:href="@{/medicines/add}"
                    class="btn-primary">
+
                     Add Medicine
+
                 </a>
 
             </section>
 
+            <!-- Dashboard Information -->
+
             <div th:if="${dashboard != null}">
 
+                <!-- Inventory Summary Cards -->
+
                 <section class="summary-grid">
+
+                    <!-- Total Medicines -->
 
                     <a th:href="@{/medicines}"
                        class="summary-card">
 
                         <p class="card-label">
+
                             Total Medicines
+
                         </p>
 
                         <h2 class="card-value blue-text"
                             th:text="${dashboard.totalMedicines}">
+
                             0
+
                         </h2>
 
                     </a>
+
+                    <!-- Total Categories -->
 
                     <a th:href="@{/medicines}"
                        class="summary-card">
 
                         <p class="card-label">
+
                             Total Categories
+
                         </p>
 
                         <h2 class="card-value blue-text"
                             th:text="${dashboard.totalCategories}">
+
                             0
+
                         </h2>
 
                     </a>
+
+                    <!-- Total Available Stock -->
 
                     <a th:href="@{/medicines}"
                        class="summary-card">
 
                         <p class="card-label">
+
                             Total Available Stock
+
                         </p>
 
                         <h2 class="card-value green-text"
                             th:text="${dashboard.totalAvailableStock}">
+
                             0
+
                         </h2>
 
                     </a>
+
+                    <!-- Low Stock Medicines -->
 
                     <a th:href="@{/medicines}"
                        class="summary-card">
 
                         <p class="card-label">
+
                             Low Stock Medicines
+
                         </p>
 
                         <h2 class="card-value orange-text"
                             th:text="${dashboard.lowStockMedicines}">
+
                             0
+
                         </h2>
 
                     </a>
+
+                    <!-- Expired Medicines -->
 
                     <a th:href="@{/expiry-alerts/expired}"
                        class="summary-card">
 
                         <p class="card-label">
+
                             Expired Medicines
+
                         </p>
 
                         <h2 class="card-value red-text"
                             th:text="${dashboard.expiredMedicines}">
+
                             0
+
                         </h2>
 
                     </a>
+
+                    <!-- Medicines Nearing Expiry -->
 
                     <a th:href="@{/expiry-alerts/soon}"
                        class="summary-card">
 
                         <p class="card-label">
+
                             Medicines Nearing Expiry
+
                         </p>
 
                         <h2 class="card-value orange-text"
                             th:text="${dashboard.medicinesNearingExpiry}">
+
                             0
+
                         </h2>
 
                     </a>
 
                 </section>
+
+                <!-- Pending Registration Notification -->
+
+                <section class="registration-notification"
+                         th:if="${pendingCount > 0}">
+
+                    <div class="notification-content">
+
+                        <h2>Pending Registration Requests</h2>
+
+                        <p th:text="|You have ${pendingCount} pending staff registration request(s) awaiting approval.|">
+
+                            New registration requests are awaiting approval.
+
+                        </p>
+
+                    </div>
+
+                    <a th:href="@{/admin/registration-requests}"
+                       class="btn-primary">
+
+                        Review Requests
+
+                    </a>
+
+                </section>
+
+                <!-- Quick Actions -->
 
                 <section class="quick-actions">
 
@@ -199,27 +322,45 @@
 
                         <a th:href="@{/medicines}"
                            class="quick-action">
+
                             View Medicines
+
                         </a>
 
                         <a th:href="@{/stock/add}"
                            class="quick-action">
+
                             Dispense / Restock
+
                         </a>
 
                         <a th:href="@{/stock/transactions}"
                            class="quick-action">
+
                             Transaction History
+
                         </a>
 
                         <a th:href="@{/expiry-alerts}"
                            class="quick-action">
+
                             Expiry Alerts
+
+                        </a>
+
+                        <a th:href="@{/admin/registration-requests}"
+                           class="quick-action"
+                           th:text="|Registration Requests (${pendingCount})|">
+
+                            Registration Requests
+
                         </a>
 
                     </div>
 
                 </section>
+
+                <!-- Staff Details Table -->
 
                 <section class="table-card"
                          id="staff-details">
@@ -229,9 +370,10 @@
                         <h2>Staff Details</h2>
 
                         <span class="record-label"
-                              th:text="${#lists.size(dashboard.staffDetails)}
-                              + ' Staff Members'">
+                              th:text="${#lists.size(dashboard.staffDetails)} + ' Staff Members'">
+
                             0 Staff Members
+
                         </span>
 
                     </div>
@@ -241,39 +383,51 @@
                         <table>
 
                             <thead>
+
                                 <tr>
+
                                     <th>Staff ID</th>
+
                                     <th>Staff Name</th>
+
                                     <th>Role</th>
+
                                 </tr>
+
                             </thead>
 
                             <tbody>
 
-                                <tr th:each="staff :
-                                            ${dashboard.staffDetails}">
+                                <tr th:each="staff, stat : ${dashboard.staffDetails}">
 
-                                    <td th:text="${staff.staffId}">
+    <td th:text="${stat.count}"></td>
+
                                     </td>
 
                                     <td class="staff-name"
                                         th:text="${staff.staffName}">
+
                                     </td>
 
                                     <td>
+
                                         <span class="role-badge">
+
                                             Staff
+
                                         </span>
+
                                     </td>
 
                                 </tr>
 
-                                <tr th:if="${#lists.isEmpty(
-                                             dashboard.staffDetails)}">
+                                <tr th:if="${#lists.isEmpty(dashboard.staffDetails)}">
 
                                     <td colspan="3"
                                         class="empty-state">
+
                                         No staff members found.
+
                                     </td>
 
                                 </tr>
@@ -288,6 +442,8 @@
 
             </div>
 
+            <!-- Dashboard Unavailable -->
+
             <div class="empty-state"
                  th:if="${dashboard == null}">
 
@@ -295,8 +451,12 @@
 
             </div>
 
+            <!-- Footer -->
+
             <footer class="page-footer">
+
                 MediTrack · Medical Inventory Management
+
             </footer>
 
         </main>

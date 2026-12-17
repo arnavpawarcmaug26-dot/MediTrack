@@ -1,54 +1,278 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
+
 <head>
+
     <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>Add Staff - MediTrack</title>
-    <link rel="stylesheet" th:href="@{/css/auth.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/admin-dashboard.css}">
+
+    <link rel="stylesheet"
+          th:href="@{/css/user-management.css}">
+
 </head>
-<body>
 
-<div class="auth-container">
+<body class="staff-form-page">
 
-    <h1>Add Staff Member</h1>
+    <!-- Top Header -->
 
-    <p th:if="${errorMessage}"
-       th:text="${errorMessage}"></p>
+    <header class="topbar">
 
-    <form th:action="@{/admin/users/save}"
-          th:object="${signupRequest}"
-          method="post">
+        <a th:href="@{/dashboard}" class="brand">
 
-        <label>Full Name</label>
-        <input type="text" th:field="*{fullName}">
-        <small th:errors="*{fullName}"></small>
+            MediTrack
 
-        <label>Username</label>
-        <input type="text" th:field="*{username}">
-        <small th:errors="*{username}"></small>
+        </a>
 
-        <label>Email</label>
-        <input type="email" th:field="*{email}">
-        <small th:errors="*{email}"></small>
+        <div class="header-right">
 
-        <label>Phone</label>
-        <input type="text" th:field="*{phone}">
-        <small th:errors="*{phone}"></small>
+            <span class="topbar-label">
 
-        <label>Password</label>
-        <input type="password" th:field="*{password}">
-        <small th:errors="*{password}"></small>
+                Admin Panel
 
-        <label>Confirm Password</label>
-        <input type="password" th:field="*{confirmPassword}">
-        <small th:errors="*{confirmPassword}"></small>
+            </span>
 
-        <button type="submit">Create Staff Account</button>
+            <form th:action="@{/logout}"
+                  method="post"
+                  class="logout-form">
 
-    </form>
+                <button type="submit" class="logout-btn">
 
-    <a th:href="@{/admin/users}">Back to Staff Management</a>
+                    Logout
 
-</div>
+                </button>
+
+            </form>
+
+        </div>
+
+    </header>
+
+    <!-- Main Content -->
+
+    <main class="main-content staff-form-main">
+
+        <!-- Page Heading -->
+
+        <section class="page-header">
+
+            <div>
+
+                <h1>Add Staff Member</h1>
+
+                <p class="subtitle">
+
+                    Create a new MediTrack staff account.
+
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Staff Information Form -->
+
+        <section class="staff-form-card">
+
+            <div class="staff-form-heading">
+
+                <h2>Staff Information</h2>
+
+                <p>Enter the required staff details.</p>
+
+            </div>
+
+            <form th:action="@{/admin/users/save}"
+                  th:object="${signupRequest}"
+                  method="post"
+                  class="staff-form">
+
+                <!-- Registration Error -->
+
+                <div th:if="${errorMessage}"
+                     th:text="${errorMessage}"
+                     class="staff-form-alert"
+                     role="alert">
+
+                </div>
+
+                <div class="staff-form-grid">
+
+                    <!-- Full Name -->
+
+                    <div class="staff-form-group">
+
+                        <label for="fullName">
+
+                            Full Name *
+
+                        </label>
+
+                        <input type="text"
+                               th:field="*{fullName}"
+                               placeholder="Enter full name"
+                               autocomplete="name">
+
+                        <small class="field-error"
+                               th:errors="*{fullName}">
+
+                        </small>
+
+                    </div>
+
+                    <!-- Username -->
+
+                    <div class="staff-form-group">
+
+                        <label for="username">
+
+                            Username *
+
+                        </label>
+
+                        <input type="text"
+                               th:field="*{username}"
+                               placeholder="Enter username"
+                               autocomplete="off">
+
+                        <small class="field-error"
+                               th:errors="*{username}">
+
+                        </small>
+
+                    </div>
+
+                    <!-- Email -->
+
+                    <div class="staff-form-group">
+
+                        <label for="email">
+
+                            Email *
+
+                        </label>
+
+                        <input type="email"
+                               th:field="*{email}"
+                               placeholder="Enter email address"
+                               autocomplete="email">
+
+                        <small class="field-error"
+                               th:errors="*{email}">
+
+                        </small>
+
+                    </div>
+
+                    <!-- Phone Number -->
+
+                    <div class="staff-form-group">
+
+                        <label for="phone">
+
+                            Phone Number *
+
+                        </label>
+
+                        <input type="text"
+                               th:field="*{phone}"
+                               placeholder="Enter 10-digit phone number"
+                               inputmode="tel"
+                               autocomplete="tel">
+
+                        <small class="field-error"
+                               th:errors="*{phone}">
+
+                        </small>
+
+                    </div>
+
+                    <!-- Password -->
+
+                    <div class="staff-form-group">
+
+                        <label for="password">
+
+                            Password *
+
+                        </label>
+
+                        <input type="password"
+                               th:field="*{password}"
+                               placeholder="Create a password"
+                               autocomplete="new-password">
+
+                        <small class="field-error"
+                               th:errors="*{password}">
+
+                        </small>
+
+                    </div>
+
+                    <!-- Confirm Password -->
+
+                    <div class="staff-form-group">
+
+                        <label for="confirmPassword">
+
+                            Confirm Password *
+
+                        </label>
+
+                        <input type="password"
+                               th:field="*{confirmPassword}"
+                               placeholder="Re-enter password"
+                               autocomplete="new-password">
+
+                        <small class="field-error"
+                               th:errors="*{confirmPassword}">
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <!-- Form Actions -->
+
+                <div class="staff-form-actions">
+
+                    <button type="submit"
+                            class="btn-primary">
+
+                        Create Staff Account
+
+                    </button>
+
+                    <a th:href="@{/admin/users}"
+                       class="staff-cancel-btn">
+
+                        Cancel
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Footer -->
+
+        <footer class="page-footer">
+
+            MediTrack · Medical Inventory Management
+
+        </footer>
+
+    </main>
 
 </body>
+
 </html>

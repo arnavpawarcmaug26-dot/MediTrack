@@ -1,4 +1,3 @@
-
 package com.meditrack.security;
 
 import java.io.IOException;
@@ -7,6 +6,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
@@ -14,6 +14,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import com.meditrack.service.JwtService;
 
 import io.jsonwebtoken.JwtException;
+
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.Cookie;
@@ -46,7 +47,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         // First check Authorization header (Postman/API)
         String authHeader = request.getHeader("Authorization");
 
-        if (authHeader != null && authHeader.startsWith("Bearer ")) {
+        if (authHeader != null
+                && authHeader.startsWith("Bearer ")) {
+
             token = authHeader.substring(7);
         }
 
@@ -56,24 +59,33 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             for (Cookie cookie : request.getCookies()) {
 
                 if ("MEDI_TRACK_TOKEN".equals(cookie.getName())) {
+
                     token = cookie.getValue();
                     break;
                 }
             }
         }
 
+        // Authenticate only if JWT exists and
+        // authentication has not already been set
         if (token != null
                 && SecurityContextHolder.getContext()
                         .getAuthentication() == null) {
 
             try {
 
-                String username = jwtService.extractUsername(token);
+                String username =
+                        jwtService.extractUsername(token);
 
                 UserDetails userDetails =
                         userDetailsService.loadUserByUsername(username);
 
-                if (jwtService.isTokenValid(token, userDetails)) {
+                // Validate JWT and current account status
+                if (userDetails.isEnabled()
+                        && userDetails.isAccountNonLocked()
+                        && userDetails.isAccountNonExpired()
+                        && userDetails.isCredentialsNonExpired()
+                        && jwtService.isTokenValid(token, userDetails)) {
 
                     UsernamePasswordAuthenticationToken authentication =
                             new UsernamePasswordAuthenticationToken(
@@ -87,14 +99,18 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
                     SecurityContextHolder.getContext()
                             .setAuthentication(authentication);
+
+                } else {
+
+                    // Invalid JWT or account not approved
+                    SecurityContextHolder.clearContext();
                 }
 
             } catch (JwtException | IllegalArgumentException ex) {
 
                 SecurityContextHolder.clearContext();
 
-            } catch (org.springframework.security.core.userdetails
-                    .UsernameNotFoundException ex) {
+            } catch (UsernameNotFoundException ex) {
 
                 SecurityContextHolder.clearContext();
             }
